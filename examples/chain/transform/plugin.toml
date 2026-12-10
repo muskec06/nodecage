@@ -1,0 +1,15 @@
+[plugin]
+name = "transform"
+version = "0.1.0"
+entry = "plugin.py:transform"
+vram_mb = 64
+
+[[inputs]]
+topic = "frames"
+shape = [3, 256, 256]
+dtype = "float32"
+
+[[outputs]]
+topic = "processed"
+shape = [3, 256, 256]
+dtype = "float32"

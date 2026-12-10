@@ -1,0 +1,20 @@
+Phase 1 gate (cuda)
+  $ /content/nodecage/bench/chain_bench.py --device cuda --model deeplab-r50 --iters 100 --modes inproc,bus --out results/2026-12-07-faz1-kapi-chain-deeplab-r50.json
+  $ /content/nodecage/bench/chain_bench.py --device cuda --model deeplab-mbv3 --iters 100 --modes inproc,bus --out results/2026-12-07-faz1-kapi-chain-deeplab-mbv3.json
+  $ /content/nodecage/bench/vram_bench.py --device cuda --frames 60 --modes budget --budget-mb 6000 --out results/2026-12-07-faz1-kapi-vram.json
+  PASS  chain.deeplab-r50_no_errors
+  PASS  chain.deeplab-r50_overhead_le_10pct
+  PASS  chain.deeplab-mbv3_no_errors
+  PASS  vram.models_do_not_fit_together
+  PASS  vram.all_frames_correct
+  PASS  vram.both_models_ran
+  PASS  vram.took_turns
+  PASS  vram.never_over_budget
+  PASS  vram.no_restarts
+  FAIL  sandbox.probe_ran
+  chain deeplab-r50    {'inproc_ms': 122.714, 'bus_ms': 130.982, 'overhead_pct': 6.7, 'bus_fps': 7.2, 'errors': 0}
+  chain deeplab-mbv3   {'inproc_ms': 14.916, 'bus_ms': 17.668, 'overhead_pct': 18.4, 'bus_fps': 61.0, 'errors': 0}
+  vram {'budget_mb': 6000, 'need_both_mb': 7600, 'fps': 1.76, 'loads': [16, 16], 'mean_load_s': [0.273, 0.246], 'evictions': 31, 'peak_reserved_mb': 4100, 'device_peak_mb': 3765}
+  sandbox applied None
+gate: FAIL
+saved results/2026-12-07-faz1-kapi-gate1.json

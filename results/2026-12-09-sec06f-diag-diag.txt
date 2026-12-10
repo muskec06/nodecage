@@ -1,0 +1,9 @@
+none               CUDA OK     
+full               CUDA FAILS  RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set 
+full-plugin-env    CUDA FAILS  RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set 
+unix-sockets       CUDA OK     
+no-seccomp         CUDA OK     
+seccomp-base       CUDA OK     
+no-fs              CUDA FAILS  RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set 
+full (strace)      CUDA FAILS  RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set 
+saved results/2026-12-09-sec06f-diag-diag.json

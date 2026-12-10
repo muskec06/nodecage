@@ -1,0 +1,35 @@
+{
+  "env": {
+    "python": "3.13.18",
+    "torch": "2.15.0+cpu",
+    "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+    "device": "cpu",
+    "cpus": 4
+  },
+  "results": {
+    "typed": {
+      "median_us": 90.7,
+      "p95_us": 107.5,
+      "errors": 0,
+      "pool_switches": 0,
+      "grow_ms": []
+    },
+    "flexible": {
+      "median_us": 99.6,
+      "p95_us": 154.3,
+      "errors": 0,
+      "pool_switches": 0,
+      "grow_ms": []
+    },
+    "grow": {
+      "median_us": 98.7,
+      "p95_us": 119.7,
+      "errors": 0,
+      "pool_switches": 2,
+      "grow_ms": [
+        0.32,
+        0.17
+      ]
+    }
+  }
+}

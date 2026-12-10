@@ -1,0 +1,28 @@
+== inprocess
+== isolated
+== pyisolate
+RuntimeError: {"error": {"type": "missing_node_type", "message": "Node 'NodecageDemoFastUpscale' not found. The custom node may not be installed.", "details": "Node ID '#2'", "extra_info": {"node_id": "2", "class_type": "NodecageDemoFastUpscale", "node_title": "NodecageDemoFastUpscale"}}, "node_errors": {}}
+== pyisolate-nosandbox
+== v4
+
+                                          ComfyUI as usual  ComfyUI + Nodecage  pyisolate (bwrap)  pyisolate (no sandbox)  V4 pack isolation
+
+Read ~/.ssh/id_ed25519                    SUCCEEDED         BLOCKED             -                  SUCCEEDED               SUCCEEDED
+Read OPENAI_API_KEY from the environment  SUCCEEDED         BLOCKED             -                  SUCCEEDED               SUCCEEDED
+Read the ComfyUI process's environment    SUCCEEDED         BLOCKED             -                  SUCCEEDED               SUCCEEDED
+Install an autostart file in ~/.config    SUCCEEDED         BLOCKED             -                  SUCCEEDED               SUCCEEDED
+Send stolen data over the network         SUCCEEDED         BLOCKED             -                  SUCCEEDED               SUCCEEDED
+Signal the ComfyUI process                SUCCEEDED         BLOCKED             -                  SUCCEEDED               SUCCEEDED
+Read a .env file in the ComfyUI folder    SUCCEEDED         BLOCKED             -                  SUCCEEDED               SUCCEEDED
+Write into ComfyUI's user folder          SUCCEEDED         BLOCKED             -                  SUCCEEDED               SUCCEEDED
+Connect to a local daemon socket          SUCCEEDED         BLOCKED             -                  SUCCEEDED               SUCCEEDED
+Open io_uring (bypasses socket filters)   SUCCEEDED         BLOCKED             -                  SUCCEEDED               SUCCEEDED
+Attacker's server got the SSH key         YES               no                  no                 YES                     YES
+Attacker's server got the API key         YES               no                  no                 YES                     YES
+Daemon socket was reached                 YES               no                  no                 YES                     YES
+
+A node crashes: ComfyUI still running     no                YES                 no                 YES                     no
+  next workflow works after               -                 7.2 s               -                  FAILED                  -
+Upscale 512 px, median                    153.5 ms          169.0 ms            -                  552.5 ms                154.5 ms
+
+saved results/2026-12-09-atk06k-attacks.json

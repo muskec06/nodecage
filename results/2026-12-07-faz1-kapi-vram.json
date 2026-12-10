@@ -1,0 +1,49 @@
+{
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "gpu": "Tesla T4",
+    "vram_mb": 14912
+  },
+  "config": {
+    "device": "cuda",
+    "model": "deeplab-r50",
+    "size": 512,
+    "frames": 60,
+    "ballast_mb": 3000,
+    "vram_mb": 3500,
+    "context_mb": 300,
+    "quantum": 1.0,
+    "budget_mb": 6000
+  },
+  "results": {
+    "budget": {
+      "budget_mb": 6000,
+      "fps": 1.76,
+      "seconds": 34.09,
+      "errors": 0,
+      "plugins": {
+        "big_a": {
+          "loads": 16,
+          "unloads": 16,
+          "mean_load_s": 0.273,
+          "restarts": 0
+        },
+        "big_b": {
+          "loads": 16,
+          "unloads": 15,
+          "mean_load_s": 0.246,
+          "restarts": 0
+        }
+      },
+      "broker": {
+        "grants": 32,
+        "evictions": 31,
+        "peak_reserved_mb": 4100
+      },
+      "device_base_mb": 125,
+      "device_peak_mb": 3765
+    }
+  }
+}

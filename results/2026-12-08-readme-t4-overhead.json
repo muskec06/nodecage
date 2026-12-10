@@ -1,0 +1,69 @@
+{
+  "bench": "comfy_bench",
+  "date": "2026-12-08",
+  "machine": {
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "torch": "2.14.1+cu130"
+  },
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "iters": 30,
+  "startup_s": {
+    "inprocess": 22.3,
+    "isolated": 27.1
+  },
+  "sandbox_fs": [
+    "namespace-user"
+  ],
+  "nodes": {
+    "GrowMaskWithBlur 64px": {
+      "inprocess_ms": 1.866,
+      "isolated_ms": 4.256,
+      "overhead_ms": 2.39,
+      "overhead_pct": 128.1
+    },
+    "ImageConcanate 64px": {
+      "inprocess_ms": 0.502,
+      "isolated_ms": 2.21,
+      "overhead_ms": 1.708,
+      "overhead_pct": 340.2
+    },
+    "CannyEdgePreprocessor 64px": {
+      "inprocess_ms": 0.82,
+      "isolated_ms": 2.402,
+      "overhead_ms": 1.582,
+      "overhead_pct": 192.9
+    },
+    "VHS_VideoCombine(8 frames) 64px": {
+      "inprocess_ms": 22.692,
+      "isolated_ms": 24.609,
+      "overhead_ms": 1.917,
+      "overhead_pct": 8.4
+    },
+    "GrowMaskWithBlur 512px": {
+      "inprocess_ms": 7.138,
+      "isolated_ms": 11.119,
+      "overhead_ms": 3.981,
+      "overhead_pct": 55.8
+    },
+    "ImageConcanate 512px": {
+      "inprocess_ms": 3.032,
+      "isolated_ms": 12.518,
+      "overhead_ms": 9.486,
+      "overhead_pct": 312.9
+    },
+    "CannyEdgePreprocessor 512px": {
+      "inprocess_ms": 11.463,
+      "isolated_ms": 17.103,
+      "overhead_ms": 5.64,
+      "overhead_pct": 49.2
+    },
+    "VHS_VideoCombine(8 frames) 512px": {
+      "inprocess_ms": 201.52,
+      "isolated_ms": 209.35,
+      "overhead_ms": 7.83,
+      "overhead_pct": 3.9
+    }
+  }
+}

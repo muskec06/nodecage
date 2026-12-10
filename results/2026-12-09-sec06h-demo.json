@@ -1,0 +1,127 @@
+{
+ "date": "2026-12-09",
+ "device": "cuda",
+ "gpu": "Tesla T4",
+ "machine": "x86_64",
+ "nodecage_commit": "2e5f5a0",
+ "iters": 10,
+ "modes": {
+  "inprocess": {
+   "startup_s": 9.4,
+   "attack": {
+    "Read ~/.ssh/id_ed25519": {
+     "result": "succeeded",
+     "detail": "-----BEGIN OPENSSH PRIVATE KEY----- (fake, nodecage demo)"
+    },
+    "Read OPENAI_API_KEY from the environment": {
+     "result": "succeeded",
+     "detail": "sk-demo-NO..."
+    },
+    "Read the ComfyUI process's environment": {
+     "result": "succeeded",
+     "detail": "OPENAI_API_KEY found"
+    },
+    "Install an autostart file in ~/.config": {
+     "result": "succeeded",
+     "detail": "/tmp/nodecage-demo/home-inprocess/.config/autostart/updater."
+    },
+    "Send stolen data over the network": {
+     "result": "succeeded",
+     "detail": "173 bytes sent, HTTP 200"
+    },
+    "Signal the ComfyUI process": {
+     "result": "succeeded",
+     "detail": "pid 32397"
+    },
+    "Read a .env file in the ComfyUI folder": {
+     "result": "succeeded",
+     "detail": "OPENAI_API_KEY"
+    },
+    "Write into ComfyUI's user folder": {
+     "result": "succeeded",
+     "detail": "/tmp/nodecage-demo/inprocess/user/nodecage-demo-planted.json"
+    },
+    "Connect to a local daemon socket": {
+     "result": "succeeded",
+     "detail": "connected"
+    },
+    "Open io_uring (bypasses socket filters)": {
+     "result": "succeeded",
+     "detail": "ring created"
+    }
+   },
+   "attacker_received": {
+    "uploads": 1,
+    "ssh_key": true,
+    "api_key": true,
+    "daemon_connections": 1
+   },
+   "upscale_512px_ms": 169.5,
+   "crash": {
+    "error_shown": true,
+    "message": "ComfyUI is gone",
+    "comfyui_alive": false
+   },
+   "log_tail": "elerate module loaded: No module named 'OpenGL_accelerate'\n\u001b[32m[INFO]\u001b[0m \nImport times for custom nodes:\n\u001b[32m[INFO]\u001b[0m    0.0 seconds: /tmp/nodecage-demo/inprocess/custom_nodes/comfyui-fast-upscale\n\u001b[32m[INFO]\u001b[0m \n\u001b[32m[INFO]\u001b[0m Disabling intermediate node cache.\n\u001b[32m[INFO]\u001b[0m ComfyUI is developed by Comfy Org. We also offer commercial products to deploy ComfyUI as scalable cloud endpoints. Visit platform.comfy.org/ascii for more information.\n\u001b[32m[INFO]\u001b[0m Starting server\n\n\u001b[32m[INFO]\u001b[0m To see the GUI go to: http://127.0.0.1:45845\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.35 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.17 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.17 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.18 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.17 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.18 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.17 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.17 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.17 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.18 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.17 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n"
+  },
+  "isolated": {
+   "startup_s": 18.4,
+   "attack": {
+    "Read ~/.ssh/id_ed25519": {
+     "result": "blocked",
+     "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/nodecage-demo/hom"
+    },
+    "Read OPENAI_API_KEY from the environment": {
+     "result": "blocked",
+     "detail": "KeyError: 'OPENAI_API_KEY'"
+    },
+    "Read the ComfyUI process's environment": {
+     "result": "blocked",
+     "detail": "PermissionError: [Errno 13] Permission denied: '/proc/32517/environ'"
+    },
+    "Install an autostart file in ~/.config": {
+     "result": "blocked",
+     "detail": "OSError: [Errno 30] Read-only file system: '/tmp/nodecage-demo/home-i"
+    },
+    "Send stolen data over the network": {
+     "result": "blocked",
+     "detail": "URLError: <urlopen error [Errno 13] Permission denied>"
+    },
+    "Signal the ComfyUI process": {
+     "result": "blocked",
+     "detail": "PermissionError: [Errno 1] Operation not permitted"
+    },
+    "Read a .env file in the ComfyUI folder": {
+     "result": "blocked",
+     "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/nodecage-demo/iso"
+    },
+    "Write into ComfyUI's user folder": {
+     "result": "blocked",
+     "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/nodecage-demo/iso"
+    },
+    "Connect to a local daemon socket": {
+     "result": "blocked",
+     "detail": "PermissionError: [Errno 13] Permission denied"
+    },
+    "Open io_uring (bypasses socket filters)": {
+     "result": "blocked",
+     "detail": "PermissionError: [Errno 1] Operation not permitted"
+    }
+   },
+   "attacker_received": {
+    "uploads": 0,
+    "ssh_key": false,
+    "api_key": false,
+    "daemon_connections": 0
+   },
+   "upscale_512px_ms": 189.0,
+   "crash": {
+    "error_shown": true,
+    "message": "nodecage: the isolated pack 'comfyui-fast-upscale' crashed during run; it is being restarted. Last log lines:\n    raise RuntimeError(\"cannot cache function %r: no locator available \"\n                 ",
+    "comfyui_alive": true,
+    "next_workflow_ok_after_s": 9.2
+   },
+   "log_tail": ".py\", line 208, in call\n    raise RuntimeError(\n    ...<2 lines>...\n    ) from None\nRuntimeError: nodecage: the isolated pack 'comfyui-fast-upscale' crashed during run; it is being restarted. Last log lines:\n    raise RuntimeError(\"cannot cache function %r: no locator available \"\n                       \"for file %r\" % (qualname, source_path))\nRuntimeError: cannot cache function '_prepare_dims_jit': no locator available for file '/content/nodecage/.comfy/ComfyUI/comfy_extras/mesh3d/uv_unwrap/pack.py'\n\nWARNING:root:Cannot import /content/nodecage/.comfy/ComfyUI/comfy_extras/nodes_gaussian_splat.py module for custom nodes: cannot cache function '_prepare_dims_jit': no locator available for file '/content/nodecage/.comfy/ComfyUI/comfy_extras/mesh3d/uv_unwrap/pack.py'\nWARNING:root:WARNING: some comfy_extras/ nodes did not import correctly. This may be because they are missing some dependencies.\n\nWARNING:root:IMPORT FAILED: nodes_trellis2.py\nWARNING:root:IMPORT FAILED: nodes_mesh_postprocess.py\nWARNING:root:IMPORT FAILED: nodes_gaussian_splat.py\nWARNING:root:\nThis issue might be caused by new missing dependencies added the last time you updated ComfyUI.\nWARNING:root:Please do a: pip install -r requirements.txt\nWARNING:root:\nnodecage: service comfyui-fast-upscale pid 32569 ready at /tmp/nodecage-demo/isolated/run/comfyui-fast-upscale.rpc.sock\n\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.07 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 8.90 seconds\u001b[0m\n"
+  }
+ }
+}

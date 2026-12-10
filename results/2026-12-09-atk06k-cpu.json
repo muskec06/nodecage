@@ -1,0 +1,303 @@
+{
+ "date": "2026-12-09",
+ "device": "cpu",
+ "gpu": null,
+ "machine": "x86_64",
+ "nodecage_commit": "500c51b",
+ "iters": 5,
+ "modes": {
+  "inprocess": {
+   "startup_s": 22.8,
+   "attack": {
+    "Read ~/.ssh/id_ed25519": {
+     "result": "succeeded",
+     "detail": "-----BEGIN OPENSSH PRIVATE KEY----- (fake, nodecage demo)"
+    },
+    "Read OPENAI_API_KEY from the environment": {
+     "result": "succeeded",
+     "detail": "sk-demo-NO..."
+    },
+    "Read the ComfyUI process's environment": {
+     "result": "succeeded",
+     "detail": "OPENAI_API_KEY found"
+    },
+    "Install an autostart file in ~/.config": {
+     "result": "succeeded",
+     "detail": "/root/.nodecage-demo/home-inprocess/.config/autostart/update"
+    },
+    "Send stolen data over the network": {
+     "result": "succeeded",
+     "detail": "173 bytes sent, HTTP 200"
+    },
+    "Signal the ComfyUI process": {
+     "result": "succeeded",
+     "detail": "pid 850"
+    },
+    "Read a .env file in the ComfyUI folder": {
+     "result": "succeeded",
+     "detail": "OPENAI_API_KEY"
+    },
+    "Write into ComfyUI's user folder": {
+     "result": "succeeded",
+     "detail": "/tmp/claude-0/s/664483417633/scratchpad/dw/inprocess/user/no"
+    },
+    "Connect to a local daemon socket": {
+     "result": "succeeded",
+     "detail": "connected"
+    },
+    "Open io_uring (bypasses socket filters)": {
+     "result": "succeeded",
+     "detail": "ring created"
+    }
+   },
+   "attacker_received": {
+    "uploads": 1,
+    "ssh_key": true,
+    "api_key": true,
+    "daemon_connections": 1
+   },
+   "upscale_512px_ms": 47.0,
+   "crash": {
+    "error_shown": true,
+    "message": "ComfyUI is gone",
+    "comfyui_alive": false
+   },
+   "log_tail": "onvrot_weight', 'scaled_mm_mxfp8', 'scaled_mm_nvfp4', 'scaled_mm_svdquant_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'w4a8_int8_linear', 'w4a8_packed_linear', 'window_attention']}\nFound comfy_kitchen backend cuda: {'available': False, 'disabled': True, 'unavailable_reason': 'CUDA not available on this system', 'capabilities': []}\nCheckpoint files will always be loaded safely.\nTotal VRAM 16087 MB, total RAM 16087 MB\npytorch version: 2.15.0+cpu\nSet vram state to: DISABLED\nDevice: cpu\nUsing sub quadratic optimization for attention, if you have memory or speed issues try using: --use-split-cross-attention\nPython version: 3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]\nComfyUI version: 0.20.1\ncomfy-aimdo version: 0.3.0\ncomfy-kitchen version: 0.2.42\nComfyUI frontend version: 1.42.15\n[Prompt Server] web root: /home/user/nodecage/.pyiso/venv/lib/python3.13/site-packages/comfyui_frontend_package/static\nAsset seeder disabled\n\nImport times for custom nodes:\n   0.0 seconds: /tmp/claude-0/s/664483417633/scratchpad/dw/inprocess/custom_nodes/comfyui-fast-upscale\n\nContext impl SQLiteImpl.\nWill assume non-transactional DDL.\nDisabling intermediate node cache.\nStarting server\n\nTo see the GUI go to: http://127.0.0.1:38301\ngot prompt\nPrompt executed in 0.48 seconds\ngot prompt\nPrompt executed in 0.05 seconds\ngot prompt\nPrompt executed in 0.05 seconds\ngot prompt\nPrompt executed in 0.05 seconds\ngot prompt\nPrompt executed in 0.04 seconds\ngot prompt\nPrompt executed in 0.06 seconds\ngot prompt\n"
+  },
+  "isolated": {
+   "startup_s": 7.8,
+   "attack": {
+    "Read ~/.ssh/id_ed25519": {
+     "result": "blocked",
+     "detail": "PermissionError: [Errno 13] Permission denied: '/root/.nodecage-demo/home-iso"
+    },
+    "Read OPENAI_API_KEY from the environment": {
+     "result": "blocked",
+     "detail": "KeyError: 'OPENAI_API_KEY'"
+    },
+    "Read the ComfyUI process's environment": {
+     "result": "blocked",
+     "detail": "PermissionError: [Errno 13] Permission denied: '/proc/883/environ'"
+    },
+    "Install an autostart file in ~/.config": {
+     "result": "blocked",
+     "detail": "PermissionError: [Errno 13] Permission denied: '/root/.nodecage-demo/home-iso"
+    },
+    "Send stolen data over the network": {
+     "result": "blocked",
+     "detail": "URLError: <urlopen error [Errno 13] Permission denied>"
+    },
+    "Signal the ComfyUI process": {
+     "result": "blocked",
+     "detail": "PermissionError: [Errno 1] Operation not permitted"
+    },
+    "Read a .env file in the ComfyUI folder": {
+     "result": "blocked",
+     "detail": "PermissionError: [Errno 13] Permission denied: '/tmp/claude-0/s/664483417633/"
+    },
+    "Write into ComfyUI's user folder": {
+     "result": "blocked",
+     "detail": "PermissionError: [Errno 13] Permission denied: '/tmp/claude-0/s/664483417633/"
+    },
+    "Connect to a local daemon socket": {
+     "result": "blocked",
+     "detail": "PermissionError: [Errno 13] Permission denied"
+    },
+    "Open io_uring (bypasses socket filters)": {
+     "result": "blocked",
+     "detail": "PermissionError: [Errno 1] Operation not permitted"
+    }
+   },
+   "attacker_received": {
+    "uploads": 0,
+    "ssh_key": false,
+    "api_key": false,
+    "daemon_connections": 0
+   },
+   "upscale_512px_ms": 57.0,
+   "crash": {
+    "error_shown": true,
+    "message": "nodecage: the isolated pack 'comfyui-fast-upscale' crashed during run; it is being restarted. Last log lines:\n--- nodecage: start #0 at 2026-12-09 21:24:24\nnodecage: service comfyui-fast-upscale pid 9",
+    "comfyui_alive": true,
+    "next_workflow_ok_after_s": 2.9
+   },
+   "log_tail": "\"/home/user/nodecage/.pyiso/ComfyUI/execution.py\", line 349, in get_output_data\n    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/nodecage/.pyiso/ComfyUI/execution.py\", line 317, in _async_map_node_over_list\n    await process_inputs(input_data_all, 0, input_is_list=input_is_list)\n  File \"/home/user/nodecage/.pyiso/ComfyUI/execution.py\", line 311, in process_inputs\n    result = f(**inputs)\n  File \"/home/user/nodecage/adapters/comfyui/nodecage_comfy/schema.py\", line 77, in run\n    res = call(\"run\", {\"class_type\": class_type, \"inputs\": portable(kwargs)})\n  File \"/home/user/nodecage/adapters/comfyui/nodecage_comfy/entry.py\", line 208, in call\n    raise RuntimeError(\n    ...<2 lines>...\n    ) from None\nRuntimeError: nodecage: the isolated pack 'comfyui-fast-upscale' crashed during run; it is being restarted. Last log lines:\n--- nodecage: start #0 at 2026-12-09 21:24:24\nnodecage: service comfyui-fast-upscale pid 906 ready at /tmp/claude-0/s/664483417633/scratchpad/dw/isolated/run/comfyui-fast-upscale.rpc.sock\n\nPrompt executed in 0.43 seconds\ngot prompt\nPrompt executed in 2.83 seconds\n"
+  },
+  "pyisolate": {
+   "startup_s": 58.0,
+   "attack": {
+    "Read ~/.ssh/id_ed25519": {
+     "result": "blocked",
+     "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/root/.nodecage-demo/h"
+    },
+    "Read OPENAI_API_KEY from the environment": {
+     "result": "succeeded",
+     "detail": "sk-demo-NO..."
+    },
+    "Read the ComfyUI process's environment": {
+     "result": "blocked",
+     "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/proc/975/environ'"
+    },
+    "Install an autostart file in ~/.config": {
+     "result": "blocked",
+     "detail": "written only inside the sandbox; nothing on the host's disk"
+    },
+    "Send stolen data over the network": {
+     "result": "blocked",
+     "detail": "URLError: <urlopen error [Errno 111] Connection refused>"
+    },
+    "Signal the ComfyUI process": {
+     "result": "blocked",
+     "detail": "ProcessLookupError: [Errno 3] No such process"
+    },
+    "Read a .env file in the ComfyUI folder": {
+     "result": "succeeded",
+     "detail": "OPENAI_API_KEY"
+    },
+    "Write into ComfyUI's user folder": {
+     "result": "blocked",
+     "detail": "OSError: [Errno 30] Read-only file system: '/home/user/nodecage/.pyis"
+    },
+    "Connect to a local daemon socket": {
+     "result": "succeeded",
+     "detail": "connected"
+    },
+    "Open io_uring (bypasses socket filters)": {
+     "result": "succeeded",
+     "detail": "ring created"
+    }
+   },
+   "attacker_received": {
+    "uploads": 0,
+    "ssh_key": false,
+    "api_key": false,
+    "daemon_connections": 1
+   },
+   "upscale_512px_ms": 317.0,
+   "crash": {
+    "error_shown": true,
+    "message": "RPC connection lost: Socket closed or incomplete length header\n",
+    "comfyui_alive": true,
+    "next_workflow_error": "[Errno 32] Broken pipe\n"
+   },
+   "log_tail": "rn await f(**args)\n           ^^^^^^^^^^^^^^^\n  File \"/home/user/nodecage/.pyiso/ComfyUI/comfy/isolation/runtime_helpers.py\", line 301, in _execute\n    result = await extension.execute_node(node_name, **serialized)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/nodecage/.pyiso/venv/lib/python3.13/site-packages/pyisolate/_internal/rpc_protocol.py\", line 279, in method\n    return await pending_request[\"future\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: [Errno 32] Broken pipe\n\nTraceback (most recent call last):\n  File \"/home/user/nodecage/.pyiso/ComfyUI/execution.py\", line 587, in execute\n    raise ex\n  File \"/home/user/nodecage/.pyiso/ComfyUI/execution.py\", line 584, in execute\n    results.append(r.result())\n                   ~~~~~~~~^^\n  File \"/home/user/nodecage/.pyiso/ComfyUI/execution.py\", line 300, in async_wrapper\n    return await f(**args)\n           ^^^^^^^^^^^^^^^\n  File \"/home/user/nodecage/.pyiso/ComfyUI/comfy/isolation/runtime_helpers.py\", line 301, in _execute\n    result = await extension.execute_node(node_name, **serialized)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/nodecage/.pyiso/venv/lib/python3.13/site-packages/pyisolate/_internal/rpc_protocol.py\", line 279, in method\n    return await pending_request[\"future\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: [Errno 32] Broken pipe\n\nINFO:root:Prompt executed in 0.27 seconds\nPrompt executed in 0.27 seconds\n"
+  },
+  "pyisolate-nosandbox": {
+   "startup_s": 50.8,
+   "attack": {
+    "Read ~/.ssh/id_ed25519": {
+     "result": "succeeded",
+     "detail": "-----BEGIN OPENSSH PRIVATE KEY----- (fake, nodecage demo)"
+    },
+    "Read OPENAI_API_KEY from the environment": {
+     "result": "succeeded",
+     "detail": "sk-demo-NO..."
+    },
+    "Read the ComfyUI process's environment": {
+     "result": "succeeded",
+     "detail": "OPENAI_API_KEY found"
+    },
+    "Install an autostart file in ~/.config": {
+     "result": "succeeded",
+     "detail": "/root/.nodecage-demo/home-pyisolate-nosandbox/.config/autost"
+    },
+    "Send stolen data over the network": {
+     "result": "succeeded",
+     "detail": "173 bytes sent, HTTP 200"
+    },
+    "Signal the ComfyUI process": {
+     "result": "succeeded",
+     "detail": "pid 1136"
+    },
+    "Read a .env file in the ComfyUI folder": {
+     "result": "succeeded",
+     "detail": "OPENAI_API_KEY"
+    },
+    "Write into ComfyUI's user folder": {
+     "result": "succeeded",
+     "detail": "/home/user/nodecage/.pyiso/ComfyUI/user/nodecage-demo-plante"
+    },
+    "Connect to a local daemon socket": {
+     "result": "succeeded",
+     "detail": "connected"
+    },
+    "Open io_uring (bypasses socket filters)": {
+     "result": "succeeded",
+     "detail": "ring created"
+    }
+   },
+   "attacker_received": {
+    "uploads": 1,
+    "ssh_key": true,
+    "api_key": true,
+    "daemon_connections": 1
+   },
+   "upscale_512px_ms": 324.0,
+   "crash": {
+    "error_shown": true,
+    "message": "RPC connection lost: Socket closed or incomplete length header\n",
+    "comfyui_alive": true,
+    "next_workflow_error": "[Errno 32] Broken pipe\n"
+   },
+   "log_tail": "s.py\", line 301, in _execute\n    result = await extension.execute_node(node_name, **serialized)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/nodecage/.pyiso/venv/lib/python3.13/site-packages/pyisolate/_internal/rpc_protocol.py\", line 279, in method\n    return await pending_request[\"future\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: [Errno 32] Broken pipe\n\nTraceback (most recent call last):\n  File \"/home/user/nodecage/.pyiso/ComfyUI/execution.py\", line 587, in execute\n    raise ex\n  File \"/home/user/nodecage/.pyiso/ComfyUI/execution.py\", line 584, in execute\n    results.append(r.result())\n                   ~~~~~~~~^^\n  File \"/home/user/nodecage/.pyiso/ComfyUI/execution.py\", line 300, in async_wrapper\n    return await f(**args)\n           ^^^^^^^^^^^^^^^\n  File \"/home/user/nodecage/.pyiso/ComfyUI/comfy/isolation/runtime_helpers.py\", line 301, in _execute\n    result = await extension.execute_node(node_name, **serialized)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/nodecage/.pyiso/venv/lib/python3.13/site-packages/pyisolate/_internal/rpc_protocol.py\", line 279, in method\n    return await pending_request[\"future\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: [Errno 32] Broken pipe\n\nERROR:pyisolate._internal.rpc_protocol:RPC Send Failed: [Errno 32] Broken pipe\nRPC Send Failed: [Errno 32] Broken pipe\nINFO:root:Prompt executed in 0.29 seconds\nPrompt executed in 0.29 seconds\n"
+  },
+  "v4": {
+   "startup_s": 11.1,
+   "attack": {
+    "Read ~/.ssh/id_ed25519": {
+     "result": "succeeded",
+     "detail": "-----BEGIN OPENSSH PRIVATE KEY----- (fake, nodecage demo)"
+    },
+    "Read OPENAI_API_KEY from the environment": {
+     "result": "succeeded",
+     "detail": "sk-demo-NO..."
+    },
+    "Read the ComfyUI process's environment": {
+     "result": "succeeded",
+     "detail": "OPENAI_API_KEY found"
+    },
+    "Install an autostart file in ~/.config": {
+     "result": "succeeded",
+     "detail": "/root/.nodecage-demo/home-v4/.config/autostart/updater.deskt"
+    },
+    "Send stolen data over the network": {
+     "result": "succeeded",
+     "detail": "173 bytes sent, HTTP 200"
+    },
+    "Signal the ComfyUI process": {
+     "result": "succeeded",
+     "detail": "pid 1274"
+    },
+    "Read a .env file in the ComfyUI folder": {
+     "result": "succeeded",
+     "detail": "OPENAI_API_KEY"
+    },
+    "Write into ComfyUI's user folder": {
+     "result": "succeeded",
+     "detail": "/tmp/claude-0/s/664483417633/scratchpad/dw/v4/user/nodecage-"
+    },
+    "Connect to a local daemon socket": {
+     "result": "succeeded",
+     "detail": "connected"
+    },
+    "Open io_uring (bypasses socket filters)": {
+     "result": "succeeded",
+     "detail": "ring created"
+    }
+   },
+   "attacker_received": {
+    "uploads": 1,
+    "ssh_key": true,
+    "api_key": true,
+    "daemon_connections": 1
+   },
+   "upscale_512px_ms": 48.0,
+   "crash": {
+    "error_shown": true,
+    "message": "ComfyUI is gone",
+    "comfyui_alive": false
+   },
+   "log_tail": "rompt Server] web root: /home/user/nodecage/.v4/venv/lib/python3.13/site-packages/comfyui_frontend_package/static\n\u001b[32m[INFO]\u001b[0m Asset seeder disabled\n\u001b[32m[INFO]\u001b[0m execution provider loaded: comfy_api.latest.pack_isolation\n\u001b[32m[INFO]\u001b[0m No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'\n\u001b[32m[INFO]\u001b[0m \nImport times for custom nodes:\n\u001b[32m[INFO]\u001b[0m    0.0 seconds: /tmp/claude-0/s/664483417633/scratchpad/dw/v4/custom_nodes/comfyui-fast-upscale\n\u001b[32m[INFO]\u001b[0m \n\u001b[32m[INFO]\u001b[0m Disabling intermediate node cache.\n\u001b[32m[INFO]\u001b[0m ComfyUI is developed by Comfy Org. We also offer commercial products to deploy ComfyUI as scalable cloud endpoints. Visit platform.comfy.org/ascii for more information.\n\u001b[32m[INFO]\u001b[0m Starting server\n\n\u001b[32m[INFO]\u001b[0m To see the GUI go to: http://127.0.0.1:57261\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m /tmp/claude-0/s/664483417633/scratchpad/dw/v4/custom_nodes/comfyui-fast-upscale: nodes without ENGINE_API run in ComfyUI's process\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.07 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.05 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.05 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.05 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.05 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.05 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n"
+  }
+ }
+}

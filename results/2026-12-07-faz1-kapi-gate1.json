@@ -1,0 +1,84 @@
+{
+  "device": "cuda",
+  "python": "3.13.16",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "torch": "2.14.1+cu130",
+  "gpu": "Tesla T4",
+  "chain": {
+    "reference_model": "deeplab-r50",
+    "models": {
+      "deeplab-r50": {
+        "inproc_ms": 122.714,
+        "bus_ms": 130.982,
+        "overhead_pct": 6.7,
+        "bus_fps": 7.2,
+        "errors": 0
+      },
+      "deeplab-mbv3": {
+        "inproc_ms": 14.916,
+        "bus_ms": 17.668,
+        "overhead_pct": 18.4,
+        "bus_fps": 61.0,
+        "errors": 0
+      }
+    },
+    "checks": {
+      "deeplab-r50_no_errors": true,
+      "deeplab-r50_overhead_le_10pct": true,
+      "deeplab-mbv3_no_errors": true
+    }
+  },
+  "vram": {
+    "budget_mb": 6000,
+    "checks": {
+      "models_do_not_fit_together": true,
+      "all_frames_correct": true,
+      "both_models_ran": true,
+      "took_turns": true,
+      "never_over_budget": true,
+      "no_restarts": true
+    },
+    "need_both_mb": 7600,
+    "fps": 1.76,
+    "loads": [
+      16,
+      16
+    ],
+    "mean_load_s": [
+      0.273,
+      0.246
+    ],
+    "evictions": 31,
+    "peak_reserved_mb": 4100,
+    "device_peak_mb": 3765
+  },
+  "sandbox": {
+    "landlock_abi": 0,
+    "checks": {
+      "probe_ran": false
+    },
+    "log": [
+      "--- nodecage: start #8 at 2026-12-07 07:32:11",
+      "nodecage: sandbox: file restriction unavailable (Landlock not supported by this kernel or blocked in this container)",
+      "--- nodecage: start #9 at 2026-12-07 07:32:21",
+      "nodecage: sandbox: file restriction unavailable (Landlock not supported by this kernel or blocked in this container)",
+      "--- nodecage: start #10 at 2026-12-07 07:32:31",
+      "nodecage: sandbox: file restriction unavailable (Landlock not supported by this kernel or blocked in this container)",
+      "--- nodecage: start #11 at 2026-12-07 07:32:41",
+      "nodecage: sandbox: file restriction unavailable (Landlock not supported by this kernel or blocked in this container)",
+      "--- nodecage: start #12 at 2026-12-07 07:32:52",
+      "nodecage: sandbox: file restriction unavailable (Landlock not supported by this kernel or blocked in this container)",
+      "--- nodecage: start #13 at 2026-12-07 07:33:02",
+      "nodecage: sandbox: file restriction unavailable (Landlock not supported by this kernel or blocked in this container)",
+      "--- nodecage: start #14 at 2026-12-07 07:33:12",
+      "nodecage: sandbox: file restriction unavailable (Landlock not supported by this kernel or blocked in this container)",
+      "--- nodecage: start #15 at 2026-12-07 07:33:22",
+      "nodecage: sandbox: file restriction unavailable (Landlock not supported by this kernel or blocked in this container)",
+      "--- nodecage: start #16 at 2026-12-07 07:33:32",
+      "nodecage: sandbox: file restriction unavailable (Landlock not supported by this kernel or blocked in this container)",
+      "--- nodecage: start #17 at 2026-12-07 07:33:42",
+      "nodecage: sandbox: file restriction unavailable (Landlock not supported by this kernel or blocked in this container)"
+    ]
+  },
+  "passed": false
+}

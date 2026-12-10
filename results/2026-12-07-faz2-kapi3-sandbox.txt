@@ -1,0 +1,107 @@
+s.s.sF...                                                                [100%]
+=================================== FAILURES ===================================
+_________________ test_cuda_plugin_works_sandboxed[namespace] __________________
+
+tmp_path = PosixPath('/tmp/nc-42nlabg1'), fs_method = 'namespace'
+
+    @pytest.mark.parametrize("fs_method", FS_METHODS)
+    @pytest.mark.gpu
+    def test_cuda_plugin_works_sandboxed(tmp_path: Path, fs_method: str) -> None:
+        """GPU device files and CUDA IPC pools stay usable while files and network are denied."""
+>       res, status = _run(tmp_path, backend="cuda", fs_method=fs_method)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_sandbox.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/nc-42nlabg1'), mode = 'require', network = 'none'
+backend = 'cuda', fs_method = 'namespace'
+
+    def _run(
+        tmp_path: Path,
+        mode: str = "require",
+        network: str = "none",
+        backend: str = "shm",
+        fs_method: str = "auto",
+    ) -> tuple[dict[str, str], dict]:
+        pytest.importorskip("torch")
+        folder, paths = _make(tmp_path, network, backend)
+        if backend == "cuda":
+            paths["cuda"] = "1"
+        run_dir = tmp_path / "run"
+        report = run_dir / "report.json"
+        m = load(folder / "plugin.toml").with_overrides(args={**paths, "report": str(report)})
+        with Host(run_dir, sandbox=mode, sandbox_fs=fs_method) as host:
+            host.spawn_manifest(m)
+            deadline = time.monotonic() + 60
+            while not report.exists():
+>               assert time.monotonic() < deadline, "\n".join(host.tail("probe", 60))
+E               AssertionError:              ~~~~^^
+E                   File "/content/nodecage/src/nodecage/plugin.py", line 474, in main
+E                     return Runtime(cfg).run(fn)
+E                            ~~~~~~~~~~~~~~~~^^^^
+E                   File "/content/nodecage/src/nodecage/plugin.py", line 278, in run
+E                     pool = BufferPool(tuple(spec["shape"]), spec.get("dtype", "uint8"), spec.get("slots", 4), backend)
+E                   File "/content/nodecage/src/nodecage/pool.py", line 128, in __init__
+E                     raise PoolError("cuda backend requested but CUDA is not available")
+E                 nodecage.pool.PoolError: cuda backend requested but CUDA is not available
+E                 --- nodecage: start #7 at 2026-12-07 12:38:58
+E                 /usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py:228: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+E                   return torch._C._cuda_getDeviceCount() > 0
+E                 Traceback (most recent call last):
+E                   File "<frozen runpy>", line 203, in _run_module_as_main
+E                   File "<frozen runpy>", line 88, in _run_code
+E                   File "/content/nodecage/src/nodecage/plugin.py", line 478, in <module>
+E                     sys.exit(main())
+E                              ~~~~^^
+E                   File "/content/nodecage/src/nodecage/plugin.py", line 474, in main
+E                     return Runtime(cfg).run(fn)
+E                            ~~~~~~~~~~~~~~~~^^^^
+E                   File "/content/nodecage/src/nodecage/plugin.py", line 278, in run
+E                     pool = BufferPool(tuple(spec["shape"]), spec.get("dtype", "uint8"), spec.get("slots", 4), backend)
+E                   File "/content/nodecage/src/nodecage/pool.py", line 128, in __init__
+E                     raise PoolError("cuda backend requested but CUDA is not available")
+E                 nodecage.pool.PoolError: cuda backend requested but CUDA is not available
+E                 --- nodecage: start #8 at 2026-12-07 12:39:10
+E                 /usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py:228: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+E                   return torch._C._cuda_getDeviceCount() > 0
+E                 Traceback (most recent call last):
+E                   File "<frozen runpy>", line 203, in _run_module_as_main
+E                   File "<frozen runpy>", line 88, in _run_code
+E                   File "/content/nodecage/src/nodecage/plugin.py", line 478, in <module>
+E                     sys.exit(main())
+E                              ~~~~^^
+E                   File "/content/nodecage/src/nodecage/plugin.py", line 474, in main
+E                     return Runtime(cfg).run(fn)
+E                            ~~~~~~~~~~~~~~~~^^^^
+E                   File "/content/nodecage/src/nodecage/plugin.py", line 278, in run
+E                     pool = BufferPool(tuple(spec["shape"]), spec.get("dtype", "uint8"), spec.get("slots", 4), backend)
+E                   File "/content/nodecage/src/nodecage/pool.py", line 128, in __init__
+E                     raise PoolError("cuda backend requested but CUDA is not available")
+E                 nodecage.pool.PoolError: cuda backend requested but CUDA is not available
+E                 --- nodecage: start #9 at 2026-12-07 12:39:23
+E                 /usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py:228: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+E                   return torch._C._cuda_getDeviceCount() > 0
+E                 Traceback (most recent call last):
+E                   File "<frozen runpy>", line 203, in _run_module_as_main
+E                   File "<frozen runpy>", line 88, in _run_code
+E                   File "/content/nodecage/src/nodecage/plugin.py", line 478, in <module>
+E                     sys.exit(main())
+E                              ~~~~^^
+E                   File "/content/nodecage/src/nodecage/plugin.py", line 474, in main
+E                     return Runtime(cfg).run(fn)
+E                            ~~~~~~~~~~~~~~~~^^^^
+E                   File "/content/nodecage/src/nodecage/plugin.py", line 278, in run
+E                     pool = BufferPool(tuple(spec["shape"]), spec.get("dtype", "uint8"), spec.get("slots", 4), backend)
+E                   File "/content/nodecage/src/nodecage/pool.py", line 128, in __init__
+E                     raise PoolError("cuda backend requested but CUDA is not available")
+E                 nodecage.pool.PoolError: cuda backend requested but CUDA is not available
+E               assert 219.073533192 < 219.026849798
+E                +  where 219.073533192 = <built-in function monotonic>()
+E                +    where <built-in function monotonic> = time.monotonic
+
+tests/test_sandbox.py:128: AssertionError
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_sandbox.py:138: Landlock unavailable on this kernel
+SKIPPED [1] tests/test_sandbox.py:159: Landlock unavailable on this kernel
+SKIPPED [1] tests/test_sandbox.py:170: Landlock unavailable on this kernel

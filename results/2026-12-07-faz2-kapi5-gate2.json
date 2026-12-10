@@ -1,0 +1,146 @@
+{
+  "device": "cuda",
+  "python": "3.13.16",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "torch": "2.14.1+cu130",
+  "gpu": "Tesla T4",
+  "landlock_abi": 0,
+  "namespace_available": true,
+  "checks": {
+    "nodes.targets_proxied": true,
+    "nodes.model_node_skipped": true,
+    "nodes.kjnodes_grow_mask_matches_golden": true,
+    "nodes.kjnodes_image_concat_matches_golden": true,
+    "nodes.controlnet_aux_canny_matches_golden": true,
+    "nodes.vhs_video_roundtrip_matches_golden": true,
+    "crash.crash_reported": true,
+    "crash.works_after_restart": true,
+    "crash.comfyui_alive": true,
+    "sandbox.every_worker_restricted": true,
+    "api.same_outputs": true,
+    "api.packs_isolated": true
+  },
+  "nodes": {
+    "startup_s": 32.7,
+    "proxied_nodes": 298,
+    "sandbox_fs": [
+      "namespace-user"
+    ],
+    "golden_diffs": {},
+    "parts": {
+      "nodes": {
+        "targets_proxied": true,
+        "model_node_skipped": true,
+        "kjnodes_grow_mask_matches_golden": true,
+        "kjnodes_image_concat_matches_golden": true,
+        "controlnet_aux_canny_matches_golden": true,
+        "vhs_video_roundtrip_matches_golden": true
+      },
+      "crash": {
+        "crash_reported": true,
+        "works_after_restart": true,
+        "comfyui_alive": true
+      },
+      "sandbox": {
+        "every_worker_restricted": true
+      }
+    }
+  },
+  "passed": true,
+  "api": {
+    "outputs": [
+      "7:concat_00001_.png",
+      "8:mask_00001_.png",
+      "9:video_00001.mp4"
+    ],
+    "problems": [],
+    "workers": {
+      "comfyui_controlnet_aux": "namespace-user",
+      "ComfyUI-KJNodes": "namespace-user",
+      "ComfyUI-VideoHelperSuite": "namespace-user"
+    },
+    "timing_s": {
+      "inprocess": {
+        "startup": 8.5,
+        "workflow": 0.68
+      },
+      "isolated": {
+        "startup": 30.7,
+        "workflow": 0.67
+      }
+    },
+    "checks": {
+      "same_outputs": true,
+      "packs_isolated": true
+    }
+  },
+  "overhead": {
+    "bench": "comfy_bench",
+    "date": "2026-12-07",
+    "machine": {
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "cpu_count": 2,
+      "torch": "2.14.1+cu130"
+    },
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "iters": 20,
+    "startup_s": {
+      "inprocess": 6.5,
+      "isolated": 28.8
+    },
+    "sandbox_fs": [
+      "namespace-user"
+    ],
+    "nodes": {
+      "GrowMaskWithBlur 64px": {
+        "inprocess_ms": 2.521,
+        "isolated_ms": 4.282,
+        "overhead_ms": 1.761,
+        "overhead_pct": 69.9
+      },
+      "ImageConcanate 64px": {
+        "inprocess_ms": 0.722,
+        "isolated_ms": 2.132,
+        "overhead_ms": 1.41,
+        "overhead_pct": 195.3
+      },
+      "CannyEdgePreprocessor 64px": {
+        "inprocess_ms": 1.01,
+        "isolated_ms": 2.378,
+        "overhead_ms": 1.368,
+        "overhead_pct": 135.4
+      },
+      "VHS_VideoCombine(8 frames) 64px": {
+        "inprocess_ms": 31.984,
+        "isolated_ms": 25.23,
+        "overhead_ms": -6.754,
+        "overhead_pct": -21.1
+      },
+      "GrowMaskWithBlur 512px": {
+        "inprocess_ms": 11.414,
+        "isolated_ms": 11.791,
+        "overhead_ms": 0.377,
+        "overhead_pct": 3.3
+      },
+      "ImageConcanate 512px": {
+        "inprocess_ms": 3.344,
+        "isolated_ms": 12.556,
+        "overhead_ms": 9.212,
+        "overhead_pct": 275.5
+      },
+      "CannyEdgePreprocessor 512px": {
+        "inprocess_ms": 17.709,
+        "isolated_ms": 17.286,
+        "overhead_ms": -0.423,
+        "overhead_pct": -2.4
+      },
+      "VHS_VideoCombine(8 frames) 512px": {
+        "inprocess_ms": 184.783,
+        "isolated_ms": 283.85,
+        "overhead_ms": 99.067,
+        "overhead_pct": 53.6
+      }
+    }
+  }
+}

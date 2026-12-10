@@ -1,0 +1,71 @@
+{
+ "date": "2026-12-09",
+ "device": "cuda",
+ "gpu": "Tesla T4",
+ "machine": "x86_64",
+ "nodecage_commit": "23c1dc8",
+ "iters": 10,
+ "modes": {
+  "inprocess": {
+   "startup_s": 23.5,
+   "attack": {
+    "Read ~/.ssh/id_ed25519": {
+     "result": "succeeded",
+     "detail": "-----BEGIN OPENSSH PRIVATE KEY----- (fake, nodecage demo)"
+    },
+    "Read OPENAI_API_KEY from the environment": {
+     "result": "succeeded",
+     "detail": "sk-demo-NO..."
+    },
+    "Read the ComfyUI process's environment": {
+     "result": "succeeded",
+     "detail": "OPENAI_API_KEY found"
+    },
+    "Install an autostart file in ~/.config": {
+     "result": "succeeded",
+     "detail": "/tmp/nodecage-demo/home-inprocess/.config/autostart/updater."
+    },
+    "Send stolen data over the network": {
+     "result": "succeeded",
+     "detail": "173 bytes sent, HTTP 200"
+    },
+    "Signal the ComfyUI process": {
+     "result": "succeeded",
+     "detail": "pid 2125"
+    },
+    "Read a .env file in the ComfyUI folder": {
+     "result": "succeeded",
+     "detail": "OPENAI_API_KEY"
+    },
+    "Write into ComfyUI's user folder": {
+     "result": "succeeded",
+     "detail": "/tmp/nodecage-demo/inprocess/user/nodecage-demo-planted.json"
+    },
+    "Connect to a local daemon socket": {
+     "result": "succeeded",
+     "detail": "connected"
+    },
+    "Open io_uring (bypasses socket filters)": {
+     "result": "succeeded",
+     "detail": "ring created"
+    }
+   },
+   "attacker_received": {
+    "uploads": 1,
+    "ssh_key": true,
+    "api_key": true,
+    "daemon_connections": 1
+   },
+   "upscale_512px_ms": 166.0,
+   "crash": {
+    "error_shown": true,
+    "message": "ComfyUI is gone",
+    "comfyui_alive": false
+   },
+   "log_tail": "elerate module loaded: No module named 'OpenGL_accelerate'\n\u001b[32m[INFO]\u001b[0m \nImport times for custom nodes:\n\u001b[32m[INFO]\u001b[0m    0.0 seconds: /tmp/nodecage-demo/inprocess/custom_nodes/comfyui-fast-upscale\n\u001b[32m[INFO]\u001b[0m \n\u001b[32m[INFO]\u001b[0m Disabling intermediate node cache.\n\u001b[32m[INFO]\u001b[0m ComfyUI is developed by Comfy Org. We also offer commercial products to deploy ComfyUI as scalable cloud endpoints. Visit platform.comfy.org/ascii for more information.\n\u001b[32m[INFO]\u001b[0m Starting server\n\n\u001b[32m[INFO]\u001b[0m To see the GUI go to: http://127.0.0.1:40593\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.24 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.17 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.17 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.19 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.17 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.17 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.16 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.17 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.17 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.17 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 0.17 seconds\u001b[0m\n\u001b[32m[INFO]\u001b[0m got prompt\n"
+  },
+  "isolated": {
+   "error": "RuntimeError: {\"error\": {\"type\": \"missing_node_type\", \"message\": \"Node 'NodecageDemoFastUpscale' not found. The custom node may not be installed.\", \"details\": \"Node ID '#2'\", \"extra_info\": {\"node_id\": \"2\", \"class_type\": \"NodecageDemoFastUpscale\", \"node_title\": \"NodecageDemoFastUpscale\"}}, \"node_errors\": {}}"
+  }
+ }
+}

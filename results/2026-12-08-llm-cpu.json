@@ -1,0 +1,139 @@
+{
+  "same_answers_all_modes": true,
+  "results": {
+    "inprocess": {
+      "mode": "inprocess",
+      "startup_s": 4.47,
+      "pipeline": {
+        "embed": {
+          "median_ms": 8.54,
+          "p90_ms": 9.41
+        },
+        "search": {
+          "median_ms": 0.05,
+          "p90_ms": 0.12
+        },
+        "rerank": {
+          "median_ms": 336.61,
+          "p90_ms": 356.54
+        },
+        "llm": {
+          "median_ms": 1108.71,
+          "p90_ms": 1281.32
+        },
+        "total": {
+          "median_ms": 1459.76,
+          "p90_ms": 1626.5
+        }
+      },
+      "retrieval_top1": "20/20",
+      "llm_tokens": 377,
+      "sample_answer": "Room 100 is used to book the badge printer owned by team Atlas.",
+      "rss_mb": 3363.9,
+      "guard": {
+        "tokens": 64,
+        "vocab": 151936,
+        "local_ms_per_token": 57.885,
+        "remote_ms_per_token": 58.962,
+        "guard_call_local_ms": 0.362,
+        "guard_call_remote_ms": 0.365,
+        "overhead_pct": 1.9,
+        "same_tokens": true
+      }
+    },
+    "nodecage": {
+      "mode": "nodecage",
+      "startup_s": 4.5,
+      "pipeline": {
+        "embed": {
+          "median_ms": 24.69,
+          "p90_ms": 67.24
+        },
+        "search": {
+          "median_ms": 0.08,
+          "p90_ms": 0.14
+        },
+        "rerank": {
+          "median_ms": 373.64,
+          "p90_ms": 402.43
+        },
+        "llm": {
+          "median_ms": 1330.85,
+          "p90_ms": 1536.47
+        },
+        "total": {
+          "median_ms": 1735.67,
+          "p90_ms": 1942.97
+        }
+      },
+      "retrieval_top1": "20/20",
+      "llm_tokens": 377,
+      "sample_answer": "Room 100 is used to book the badge printer owned by team Atlas.",
+      "rss_mb": 4745.7,
+      "guard": {
+        "tokens": 64,
+        "vocab": 151936,
+        "local_ms_per_token": 63.408,
+        "remote_ms_per_token": 66.742,
+        "guard_call_local_ms": 0.485,
+        "guard_call_remote_ms": 2.305,
+        "overhead_pct": 5.3,
+        "same_tokens": true
+      }
+    },
+    "http": {
+      "mode": "http",
+      "startup_s": 4.56,
+      "pipeline": {
+        "embed": {
+          "median_ms": 13.42,
+          "p90_ms": 14.95
+        },
+        "search": {
+          "median_ms": 0.1,
+          "p90_ms": 0.14
+        },
+        "rerank": {
+          "median_ms": 367.36,
+          "p90_ms": 385.21
+        },
+        "llm": {
+          "median_ms": 1231.08,
+          "p90_ms": 1479.79
+        },
+        "total": {
+          "median_ms": 1612.49,
+          "p90_ms": 1858.99
+        }
+      },
+      "retrieval_top1": "20/20",
+      "llm_tokens": 377,
+      "sample_answer": "Room 100 is used to book the badge printer owned by team Atlas.",
+      "rss_mb": 4840.7,
+      "guard": {
+        "tokens": 64,
+        "vocab": 151936,
+        "local_ms_per_token": 54.919,
+        "remote_ms_per_token": 65.808,
+        "guard_call_local_ms": 0.357,
+        "guard_call_remote_ms": 6.556,
+        "overhead_pct": 19.8,
+        "same_tokens": true
+      }
+    }
+  },
+  "env": {
+    "device": "cpu",
+    "gpu": null,
+    "cpu": "x86_64",
+    "python": "3.13.18",
+    "models": {
+      "embed": "BAAI/bge-small-en-v1.5",
+      "rerank": "BAAI/bge-reranker-base",
+      "llm": "Qwen/Qwen2.5-0.5B-Instruct"
+    },
+    "questions": 20,
+    "max_new": 64,
+    "guard_tokens": 64
+  }
+}

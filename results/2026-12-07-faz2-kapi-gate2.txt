@@ -1,0 +1,24 @@
+Phase 2 gate (cuda)
+Traceback (most recent call last):
+  File "/content/nodecage/scripts/gate_faz2.py", line 169, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/content/nodecage/scripts/gate_faz2.py", line 140, in main
+    report["overhead"] = overhead(a.device, a.iters, a.raw_prefix, a.timeout)
+                         ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/nodecage/scripts/gate_faz2.py", line 95, in overhead
+    proc = subprocess.run([*cmd, "--out", str(out)], capture_output=True, text=True, timeout=timeout)
+  File "/usr/lib/python3.13/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 1223, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 2156, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 1270, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['/usr/bin/python3', '/content/nodecage/bench/comfy_bench.py', '--device', 'cuda', '--iters', '20', '--out', 'results/2026-12-07-faz2-kapi-comfy-bench.json']' timed out after 900.0 seconds

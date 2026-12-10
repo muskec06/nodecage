@@ -1,0 +1,77 @@
+{
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "wsl": false,
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "cuda": "13.0",
+    "vram_mb": 14912
+  },
+  "payload_bytes": 33177600,
+  "shape": [
+    2160,
+    3840,
+    4
+  ],
+  "dtype": "uint8",
+  "results": {
+    "inproc": {
+      "median_ms": 0.21662900000000002,
+      "p95_ms": 0.247259,
+      "min_ms": 0.187112,
+      "mb_per_s": 153154.0098509433,
+      "errors": 0,
+      "setup_ms": 0.0,
+      "iters": 200
+    },
+    "gpu_ipc": {
+      "median_ms": 0.3890035,
+      "p95_ms": 0.421223,
+      "min_ms": 0.359717,
+      "mb_per_s": 85288.69277525779,
+      "errors": 0,
+      "setup_ms": 1841.565245,
+      "iters": 200,
+      "phases_us": {
+        "fill": 37.4,
+        "sync": 151.7,
+        "round_trip": 197.3
+      }
+    },
+    "bus": {
+      "median_ms": 0.481142,
+      "p95_ms": 0.526002,
+      "min_ms": 0.463605,
+      "mb_per_s": 68955.94232056233,
+      "errors": 0,
+      "setup_ms": 1610.497866,
+      "iters": 200,
+      "phases_us": {
+        "acquire": 12.9,
+        "fill": 47.3,
+        "publish": 201.3,
+        "wait_ack": 212.9
+      }
+    },
+    "shm_copy": {
+      "median_ms": 13.869,
+      "p95_ms": 16.050931,
+      "min_ms": 13.213651,
+      "mb_per_s": 2392.212848799481,
+      "errors": 0,
+      "setup_ms": 1630.435172,
+      "iters": 200
+    },
+    "socket_copy": {
+      "median_ms": 75.4364505,
+      "p95_ms": 91.960566,
+      "min_ms": 41.454601,
+      "mb_per_s": 439.80860419725076,
+      "errors": 0,
+      "setup_ms": 1982.155405,
+      "iters": 200
+    }
+  }
+}

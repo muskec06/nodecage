@@ -1,0 +1,183 @@
+{
+ "fs_method": "namespace",
+ "results": [
+  {
+   "variant": "none",
+   "available": true,
+   "alloc": true
+  },
+  {
+   "variant": "full",
+   "applied": {
+    "fs": "namespace-user",
+    "net": "seccomp",
+    "signals": "seccomp",
+    "trace": "seccomp",
+    "unix": "seccomp",
+    "warnings": []
+   },
+   "available": true,
+   "alloc": true
+  },
+  {
+   "variant": "full-plugin-env",
+   "applied": {
+    "fs": "namespace-user",
+    "net": "seccomp",
+    "signals": "seccomp",
+    "trace": "seccomp",
+    "unix": "seccomp",
+    "warnings": []
+   },
+   "available": true,
+   "alloc": true
+  },
+  {
+   "variant": "unix-sockets",
+   "applied": {
+    "fs": "namespace-user",
+    "net": "seccomp",
+    "signals": "seccomp",
+    "trace": "seccomp",
+    "unix": "open",
+    "warnings": []
+   },
+   "available": true,
+   "alloc": true
+  },
+  {
+   "variant": "no-seccomp",
+   "applied": {
+    "fs": "namespace-user",
+    "net": "seccomp",
+    "signals": "seccomp",
+    "trace": "seccomp",
+    "unix": "seccomp",
+    "warnings": []
+   },
+   "available": true,
+   "alloc": true
+  },
+  {
+   "variant": "seccomp-base",
+   "applied": {
+    "fs": "namespace-user",
+    "net": "seccomp",
+    "signals": "seccomp",
+    "trace": "seccomp",
+    "unix": "seccomp",
+    "warnings": []
+   },
+   "available": true,
+   "alloc": true
+  },
+  {
+   "variant": "no-fs",
+   "applied": {
+    "fs": "namespace (diag: skipped)",
+    "net": "seccomp",
+    "signals": "seccomp",
+    "trace": "seccomp",
+    "unix": "seccomp",
+    "warnings": []
+   },
+   "available": true,
+   "alloc": true
+  },
+  {
+   "variant": "full (strace)",
+   "applied": {
+    "fs": "namespace-user",
+    "net": "seccomp",
+    "signals": "seccomp",
+    "trace": "seccomp",
+    "unix": "seccomp",
+    "warnings": []
+   },
+   "available": true,
+   "alloc": true,
+   "failing_syscalls": [
+    "32062 ioctl(3, TCGETS, 0x7ffc63dcfce0)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "32062 ioctl(3, TCGETS, 0x7ffc63dcf5a0)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "32062 ioctl(3, TCGETS, 0x7ffc63dcee60)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "32062 newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/polar/__init__.cpython-313-x86_64-linux-gnu.so\", 0x7ffc63dd06b0, 0) = -1 ENOENT (No such file or directory)",
+    "32062 newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/polar/__init__.abi3.so\", 0x7ffc63dd06b0, 0) = -1 ENOENT (No such file or directory)",
+    "32062 newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/polar/__init__.so\", 0x7ffc63dd06b0, 0) = -1 ENOENT (No such file or directory)",
+    "32062 ioctl(3, TCGETS, 0x7ffc63dd0420)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "32062 ioctl(3, TCGETS, 0x7ffc63dcfce0)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "32062 ioctl(3, TCGETS, 0x7ffc63dcf0f0)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "32062 newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/scatter_add/__init__.cpython-313-x86_64-linux-gnu.so\", 0x7ffc63dd06b0, 0) = -1 ENOENT (No such file or directory)",
+    "32062 newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/scatter_add/__init__.abi3.so\", 0x7ffc63dd06b0, 0) = -1 ENOENT (No such file or directory)",
+    "32062 newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/scatter_add/__init__.so\", 0x7ffc63dd06b0, 0) = -1 ENOENT (No such file or directory)",
+    "32062 ioctl(3, TCGETS, 0x7ffc63dd0420)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "32062 ioctl(3, TCGETS, 0x7ffc63dcfce0)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "32062 ioctl(3, TCGETS, 0x7ffc63dcf5a0)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "32062 newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/sum/__init__.cpython-313-x86_64-linux-gnu.so\", 0x7ffc63dd06b0, 0) = -1 ENOENT (No such file or directory)",
+    "32062 newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/sum/__init__.abi3.so\", 0x7ffc63dd06b0, 0) = -1 ENOENT (No such file or directory)",
+    "32062 newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/sum/__init__.so\", 0x7ffc63dd06b0, 0) = -1 ENOENT (No such file or directory)",
+    "32062 ioctl(3, TCGETS, 0x7ffc63dd0420)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "32062 ioctl(3, TCGETS, 0x7ffc63dcfce0)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "32062 newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/topk/__init__.cpython-313-x86_64-linux-gnu.so\", 0x7ffc63dd06b0, 0) = -1 ENOENT (No such file or directory)",
+    "32062 newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/topk/__init__.abi3.so\", 0x7ffc63dd06b0, 0) = -1 ENOENT (No such file or directory)",
+    "32062 newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/topk/__init__.so\", 0x7ffc63dd06b0, 0) = -1 ENOENT (No such file or directory)",
+    "32062 ioctl(3, TCGETS, 0x7ffc63dd0420)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "32062 ioctl(3, TCGETS, 0x7ffc63dcfce0)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "32062 ioctl(3, TCGETS, 0x7ffc63dcf5a0)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "32062 ioctl(3, TCGETS, 0x7ffc63dd1b10)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "32062 openat(AT_FDCWD, \"/dev/shm/cuda_injection_path_shm\", O_RDWR|O_NOFOLLOW|O_CLOEXEC) = -1 ENOENT (No such file or directory)",
+    "32062 openat(AT_FDCWD, \"/root/.nv/nvidia-application-profile-globals-rc\", O_RDONLY) = -1 ENOENT (No such file or directory)",
+    "32062 openat(AT_FDCWD, \"/root/.nv/nvidia-application-profiles-rc\", O_RDONLY) = -1 ENOENT (No such file or directory)",
+    "32062 openat(AT_FDCWD, \"/root/.nv/nvidia-application-profiles-rc.d\", O_RDONLY) = -1 ENOENT (No such file or directory)",
+    "32062 openat(AT_FDCWD, \"/etc/nvidia/nvidia-application-profiles-rc\", O_RDONLY) = -1 ENOENT (No such file or directory)",
+    "32062 openat(AT_FDCWD, \"/etc/nvidia/nvidia-application-profiles-rc.d/\", O_RDONLY) = -1 ENOENT (No such file or directory)",
+    "32062 openat(AT_FDCWD, \"/usr/share/nvidia/nvidia-application-profiles-580.82.07-rc\", O_RDONLY) = -1 ENOENT (No such file or directory)",
+    "32062 openat(AT_FDCWD, \"/usr/share/nvidia/nvidia-application-profiles-rc\", O_RDONLY) = -1 ENOENT (No such file or directory)",
+    "32062 connect(8, {sa_family=AF_UNIX, sun_path=\"/tmp/nvidia-mps/control\"}, 26) = -1 ENOENT (No such file or directory)",
+    "32062 readlink(\"/proc\", 0x7ffc63dd1270, 1023) = -1 EINVAL (Invalid argument)",
+    "32062 readlink(\"/proc/32062\", 0x7ffc63dd1270, 1023) = -1 EINVAL (Invalid argument)",
+    "32062 readlink(\"/usr\", 0x7ffc63dd1270, 1023) = -1 EINVAL (Invalid argument)",
+    "32062 readlink(\"/usr/bin\", 0x7ffc63dd1270, 1023) = -1 EINVAL (Invalid argument)",
+    "32062 readlink(\"/usr/bin/python3.13\", 0x7ffc63dd1270, 1023) = -1 EINVAL (Invalid argument)",
+    "32062 unlink(\"/dev/char/195:255\")       = -1 ENOENT (No such file or directory)",
+    "32062 symlink(\"../nvidiactl\", \"/dev/char/195:255\") = -1 ENOENT (No such file or directory)",
+    "32062 stat(\"/dev/char/195:255\", 0x7ffc63dd15f0) = -1 ENOENT (No such file or directory)",
+    "32062 stat(\"/proc/driver/nvidia/gpus/0000:00:04.0/numa_status\", 0x7ffc63dd1810) = -1 ENOENT (No such file or directory)",
+    "32062 unlink(\"/dev/char/195:255\")       = -1 ENOENT (No such file or directory)",
+    "32062 symlink(\"../nvidiactl\", \"/dev/char/195:255\") = -1 ENOENT (No such file or directory)",
+    "32062 stat(\"/dev/char/195:255\", 0x7ffc63dd1bb0) = -1 ENOENT (No such file or directory)",
+    "32062 stat(\"/proc/driver/nvidia/gpus/0000:00:04.0/numa_status\", 0x7ffc63dd1dd0) = -1 ENOENT (No such file or directory)",
+    "32062 unlink(\"/dev/char/241:0\")         = -1 ENOENT (No such file or directory)",
+    "32062 symlink(\"../nvidia-uvm\", \"/dev/char/241:0\") = -1 ENOENT (No such file or directory)",
+    "32062 stat(\"/dev/char/241:0\", 0x7ffc63dd1ee0) = -1 ENOENT (No such file or directory)",
+    "32062 unlink(\"/dev/char/195:0\")         = -1 ENOENT (No such file or directory)",
+    "32062 symlink(\"../nvidia0\", \"/dev/char/195:0\") = -1 ENOENT (No such file or directory)",
+    "32062 stat(\"/dev/char/195:0\", 0x7ffc63dcee50) = -1 ENOENT (No such file or directory)",
+    "32062 unlink(\"/dev/char/195:0\")         = -1 ENOENT (No such file or directory)",
+    "32062 symlink(\"../nvidia0\", \"/dev/char/195:0\") = -1 ENOENT (No such file or directory)",
+    "32062 stat(\"/dev/char/195:0\", 0x7ffc63dd0050) = -1 ENOENT (No such file or directory)",
+    "32062 unlink(\"/dev/char/195:0\")         = -1 ENOENT (No such file or directory)",
+    "32062 symlink(\"../nvidia0\", \"/dev/char/195:0\") = -1 ENOENT (No such file or directory)",
+    "32062 stat(\"/dev/char/195:0\", 0x7ffc63dd0050) = -1 ENOENT (No such file or directory)",
+    "32062 mkdir(\"/root\", 0700)              = -1 EROFS (Read-only file system)",
+    "32062 unlink(\"\")                        = -1 ENOENT (No such file or directory)",
+    "32062 openat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/lib/../../nvidia/cudnn/lib/libnvidia-ml.so.1\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)",
+    "32062 openat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/lib/../../nvidia/nvshmem/lib/libnvidia-ml.so.1\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)",
+    "32062 openat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/lib/../../nvidia/nccl/lib/libnvidia-ml.so.1\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)",
+    "32062 openat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/lib/../../nvidia/cusparselt/lib/libnvidia-ml.so.1\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)",
+    "32062 openat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/lib/../../nvidia/cu13/lib/libnvidia-ml.so.1\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)",
+    "32062 openat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/lib/libnvidia-ml.so.1\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)",
+    "32062 openat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/lib/../../nvidia/cudnn/lib/libnvidia-ml.so.1\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)",
+    "32062 openat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/lib/../../nvidia/nvshmem/lib/libnvidia-ml.so.1\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)",
+    "32062 openat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/lib/../../nvidia/nccl/lib/libnvidia-ml.so.1\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)",
+    "32062 openat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/lib/../../nvidia/cusparselt/lib/libnvidia-ml.so.1\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)",
+    "32062 openat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/lib/../../nvidia/cu13/lib/libnvidia-ml.so.1\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)",
+    "32062 openat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/lib/libnvidia-ml.so.1\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)",
+    "32062 openat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/libnvidia-ml.so.1\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)",
+    "32062 openat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/lib/libnvidia-ml.so.1\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)",
+    "32062 newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/triton/__init__.cpython-313-x86_64-linux-gnu.so\", 0x7ffc63dd2430, 0) = -1 ENOENT (No such file or directory)",
+    "32062 newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/triton/__init__.abi3.so\", 0x7ffc63dd2430, 0) = -1 ENOENT (No such file or directory)",
+    "32062 newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/triton/__init__.so\", 0x7ffc63dd2430, 0) = -1 ENOENT (No such file or directory)"
+   ]
+  }
+ ]
+}

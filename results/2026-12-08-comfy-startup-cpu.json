@@ -1,0 +1,53 @@
+{
+  "env": {
+    "device": "cpu",
+    "machine": "x86_64",
+    "python": "3.13.18"
+  },
+  "runs": {
+    "inprocess": [
+      {
+        "startup_s": 4.8,
+        "first_run_s": 0.33
+      },
+      {
+        "startup_s": 5.1,
+        "first_run_s": 0.35
+      }
+    ],
+    "isolated": [
+      {
+        "startup_s": 9.3,
+        "first_run_s": 0.43
+      },
+      {
+        "startup_s": 9.3,
+        "first_run_s": 0.45
+      }
+    ],
+    "isolated-cached": [
+      {
+        "startup_s": 4.5,
+        "first_run_s": 5.13
+      },
+      {
+        "startup_s": 4.5,
+        "first_run_s": 4.86
+      }
+    ]
+  },
+  "median": {
+    "inprocess": {
+      "startup_s": 5.1,
+      "first_run_s": 0.35
+    },
+    "isolated": {
+      "startup_s": 9.3,
+      "first_run_s": 0.45
+    },
+    "isolated-cached": {
+      "startup_s": 4.5,
+      "first_run_s": 5.13
+    }
+  }
+}

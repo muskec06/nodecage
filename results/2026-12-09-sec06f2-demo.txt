@@ -1,0 +1,24 @@
+== inprocess
+== isolated
+
+                                          ComfyUI as usual  ComfyUI + Nodecage
+
+Read ~/.ssh/id_ed25519                    SUCCEEDED         BLOCKED
+Read OPENAI_API_KEY from the environment  SUCCEEDED         BLOCKED
+Read the ComfyUI process's environment    SUCCEEDED         BLOCKED
+Install an autostart file in ~/.config    SUCCEEDED         BLOCKED
+Send stolen data over the network         SUCCEEDED         BLOCKED
+Signal the ComfyUI process                SUCCEEDED         BLOCKED
+Read a .env file in the ComfyUI folder    SUCCEEDED         BLOCKED
+Write into ComfyUI's user folder          SUCCEEDED         BLOCKED
+Connect to a local daemon socket          SUCCEEDED         BLOCKED
+Open io_uring (bypasses socket filters)   SUCCEEDED         BLOCKED
+Attacker's server got the SSH key         YES               no
+Attacker's server got the API key         YES               no
+Daemon socket was reached                 YES               no
+
+A node crashes: ComfyUI still running     no                YES
+  next workflow works after               -                 9.8 s
+Upscale 512 px, median                    164.0 ms          184.5 ms
+
+saved results/2026-12-09-sec06f2-demo.json

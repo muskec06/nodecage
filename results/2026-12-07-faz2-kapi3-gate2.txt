@@ -1,0 +1,132 @@
+Phase 2 gate (cuda)
+  PASS  nodes.targets_proxied
+  PASS  nodes.model_node_skipped
+  PASS  nodes.kjnodes_grow_mask_matches_golden
+  PASS  nodes.kjnodes_image_concat_matches_golden
+  PASS  nodes.controlnet_aux_canny_matches_golden
+  PASS  nodes.vhs_video_roundtrip_matches_golden
+  PASS  crash.crash_reported
+  PASS  crash.works_after_restart
+  PASS  crash.comfyui_alive
+  PASS  sandbox.every_worker_restricted
+  FAIL  api.ran
+--- api failed:
+nodes not registered: ['CannyEdgePreprocessor', 'ImageConcanate', 'GrowMaskWithBlur', 'VHS_VideoCombine']
+--- isolated/server.log:
+nodecage/.comfy/ComfyUI/comfy/sd.py", line 6, in <module>
+    from comfy import model_management
+  File "/content/nodecage/.comfy/ComfyUI/comfy/model_management.py", line 341, in <module>
+    total_vram = get_total_memory(get_torch_device()) / (1024 * 1024)
+                                  ~~~~~~~~~~~~~~~~^^
+  File "/content/nodecage/.comfy/ComfyUI/comfy/model_management.py", line 194, in get_torch_device
+    return torch.device(torch.cuda.current_device())
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py", line 1267, in current_device
+    _lazy_init()
+    ~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py", line 591, in _lazy_init
+    torch._C._cuda_init()
+    ~~~~~~~~~~~~~~~~~~~^^
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS
+[32m[INFO][0m 
+Import times for custom nodes:
+[32m[INFO][0m  334.4 seconds: /tmp/nc-gate2-api-4aqzt3dm/isolated/custom_nodes/nodecage
+[32m[INFO][0m 
+[32m[INFO][0m Using RAM pressure cache.
+[32m[INFO][0m ComfyUI is developed by Comfy Org. We also offer commercial products to deploy ComfyUI as scalable cloud endpoints. Visit platform.comfy.org/ascii for more information.
+[32m[INFO][0m Starting server
+
+[32m[INFO][0m To see the GUI go to: http://127.0.0.1:42835
+
+--- isolated/run/logs/ComfyUI-KJNodes.log:
+y_args", []))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/content/nodecage/adapters/comfyui/nodecage_comfy/worker.py", line 46, in boot
+    import nodes
+  File "/content/nodecage/.comfy/ComfyUI/nodes.py", line 23, in <module>
+    import comfy.diffusers_load
+  File "/content/nodecage/.comfy/ComfyUI/comfy/diffusers_load.py", line 3, in <module>
+    import comfy.sd
+  File "/content/nodecage/.comfy/ComfyUI/comfy/sd.py", line 6, in <module>
+    from comfy import model_management
+  File "/content/nodecage/.comfy/ComfyUI/comfy/model_management.py", line 341, in <module>
+    total_vram = get_total_memory(get_torch_device()) / (1024 * 1024)
+                                  ~~~~~~~~~~~~~~~~^^
+  File "/content/nodecage/.comfy/ComfyUI/comfy/model_management.py", line 194, in get_torch_device
+    return torch.device(torch.cuda.current_device())
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py", line 1267, in current_device
+    _lazy_init()
+    ~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py", line 591, in _lazy_init
+    torch._C._cuda_init()
+    ~~~~~~~~~~~~~~~~~~~^^
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS
+
+--- isolated/run/logs/ComfyUI-VideoHelperSuite.log:
+y_args", []))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/content/nodecage/adapters/comfyui/nodecage_comfy/worker.py", line 46, in boot
+    import nodes
+  File "/content/nodecage/.comfy/ComfyUI/nodes.py", line 23, in <module>
+    import comfy.diffusers_load
+  File "/content/nodecage/.comfy/ComfyUI/comfy/diffusers_load.py", line 3, in <module>
+    import comfy.sd
+  File "/content/nodecage/.comfy/ComfyUI/comfy/sd.py", line 6, in <module>
+    from comfy import model_management
+  File "/content/nodecage/.comfy/ComfyUI/comfy/model_management.py", line 341, in <module>
+    total_vram = get_total_memory(get_torch_device()) / (1024 * 1024)
+                                  ~~~~~~~~~~~~~~~~^^
+  File "/content/nodecage/.comfy/ComfyUI/comfy/model_management.py", line 194, in get_torch_device
+    return torch.device(torch.cuda.current_device())
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py", line 1267, in current_device
+    _lazy_init()
+    ~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py", line 591, in _lazy_init
+    torch._C._cuda_init()
+    ~~~~~~~~~~~~~~~~~~~^^
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS
+
+--- isolated/run/logs/comfyui_controlnet_aux.log:
+y_args", []))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/content/nodecage/adapters/comfyui/nodecage_comfy/worker.py", line 46, in boot
+    import nodes
+  File "/content/nodecage/.comfy/ComfyUI/nodes.py", line 23, in <module>
+    import comfy.diffusers_load
+  File "/content/nodecage/.comfy/ComfyUI/comfy/diffusers_load.py", line 3, in <module>
+    import comfy.sd
+  File "/content/nodecage/.comfy/ComfyUI/comfy/sd.py", line 6, in <module>
+    from comfy import model_management
+  File "/content/nodecage/.comfy/ComfyUI/comfy/model_management.py", line 341, in <module>
+    total_vram = get_total_memory(get_torch_device()) / (1024 * 1024)
+                                  ~~~~~~~~~~~~~~~~^^
+  File "/content/nodecage/.comfy/ComfyUI/comfy/model_management.py", line 194, in get_torch_device
+    return torch.device(torch.cuda.current_device())
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py", line 1267, in current_device
+    _lazy_init()
+    ~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py", line 591, in _lazy_init
+    torch._C._cuda_init()
+    ~~~~~~~~~~~~~~~~~~~^^
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS
+
+  sandbox: landlock abi 0, namespace True, applied ['namespace-user']
+  overhead GrowMaskWithBlur 64px                  {'inprocess': {'median_ms': 1.803, 'p90_ms': 1.892}, 'isolated': {'error': "KeyError: 'GrowMaskWithBlur'"}}
+  overhead ImageConcanate 64px                    {'inprocess': {'median_ms': 0.485, 'p90_ms': 0.524}, 'isolated': {'error': "KeyError: 'ImageConcanate'"}}
+  overhead CannyEdgePreprocessor 64px             {'inprocess': {'median_ms': 0.81, 'p90_ms': 0.856}, 'isolated': {'error': "KeyError: 'CannyEdgePreprocessor'"}}
+  overhead VHS_VideoCombine(8 frames) 64px        {'inprocess': {'median_ms': 23.621, 'p90_ms': 25.661}, 'isolated': {'error': "KeyError: 'VHS_VideoCombine'"}}
+  overhead GrowMaskWithBlur 512px                 {'inprocess': {'median_ms': 7.132, 'p90_ms': 7.36}, 'isolated': {'error': "KeyError: 'GrowMaskWithBlur'"}}
+  overhead ImageConcanate 512px                   {'inprocess': {'median_ms': 3.197, 'p90_ms': 3.251}, 'isolated': {'error': "KeyError: 'ImageConcanate'"}}
+  overhead CannyEdgePreprocessor 512px            {'inprocess': {'median_ms': 11.271, 'p90_ms': 12.489}, 'isolated': {'error': "KeyError: 'CannyEdgePreprocessor'"}}
+  overhead VHS_VideoCombine(8 frames) 512px       {'inprocess': {'median_ms': 185.993, 'p90_ms': 202.724}, 'isolated': {'error': "KeyError: 'VHS_VideoCombine'"}}
+gate: FAIL
+saved results/2026-12-07-faz2-kapi3-gate2.json

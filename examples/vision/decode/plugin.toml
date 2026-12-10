@@ -1,0 +1,16 @@
+[plugin]
+name = "decode"
+version = "0.1.0"
+entry = "plugin.py:decode"
+description = "Synthetic decoded RGB frames"
+
+[[outputs]]
+topic = "frames"
+shape = [512, 512, 3]
+dtype = "uint8"
+
+[args]
+period = 0.0
+
+[permissions]
+fs_read = [".", ".."]  # shared code: ../stages.py

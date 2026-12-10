@@ -1,0 +1,12 @@
+none     applied=None cuInit=0 no error torch_cuda=True memlock=[8388608, 8388608] denied={}
+seccomp  applied=seccomp cuInit=0 no error torch_cuda=True memlock=[8388608, 8388608] denied={}
+caps     applied=caps cuInit=0 no error torch_cuda=True memlock=[8388608, 8388608] denied={}
+view-keepcaps applied=namespace cuInit=304 OS call failed or operation not supported on this OS torch_cuda=False memlock=[8388608, 8388608] denied={}
+         warning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+view     applied=namespace cuInit=304 OS call failed or operation not supported on this OS torch_cuda=False memlock=[8388608, 8388608] denied={}
+         warning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+view-wide applied=namespace cuInit=304 OS call failed or operation not supported on this OS torch_cuda=False memlock=[8388608, 8388608] denied={}
+         warning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+view-rw  applied=namespace cuInit=0 no error torch_cuda=True memlock=[8388608, 8388608] denied={}
+fs       applied={'fs': 'namespace-user', 'net': 'open'} cuInit=0 no error torch_cuda=True memlock=[8388608, 8388608] denied={}
+full     applied={'fs': 'namespace-user', 'net': 'seccomp'} cuInit=0 no error torch_cuda=True memlock=[8388608, 8388608] denied={}
