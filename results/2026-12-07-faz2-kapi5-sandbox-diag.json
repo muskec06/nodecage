@@ -1,0 +1,278 @@
+{
+  "landlock_abi": 0,
+  "namespace_available": true,
+  "variants": {
+    "none": {
+      "variant": "none",
+      "open": {
+        "/dev/nvidia-caps": "ok",
+        "/dev/nvidia-caps/nvidia-cap1": "ok",
+        "/dev/nvidia-caps/nvidia-cap2": "ok",
+        "/dev/nvidia-uvm": "ok",
+        "/dev/nvidia-uvm-tools": "ok",
+        "/dev/nvidia0": "ok",
+        "/dev/nvidiactl": "ok",
+        "/dev/shm": "ok",
+        "/proc/devices": "ok",
+        "/proc/driver/nvidia/params": "ok",
+        "/proc/driver/nvidia/version": "ok",
+        "/proc/self/maps": "ok",
+        "/sys/bus/pci/devices": "ok"
+      },
+      "LD_LIBRARY_PATH": "/usr/lib64-nvidia",
+      "memlock": [
+        8388608,
+        8388608
+      ],
+      "uid": 0,
+      "libcuda": "libcuda.so.1",
+      "cuInit": "0 no error",
+      "torch_cuda": true,
+      "torch_warnings": []
+    },
+    "seccomp": {
+      "variant": "seccomp",
+      "applied": "seccomp",
+      "open": {
+        "/dev/nvidia-caps": "ok",
+        "/dev/nvidia-caps/nvidia-cap1": "ok",
+        "/dev/nvidia-caps/nvidia-cap2": "ok",
+        "/dev/nvidia-uvm": "ok",
+        "/dev/nvidia-uvm-tools": "ok",
+        "/dev/nvidia0": "ok",
+        "/dev/nvidiactl": "ok",
+        "/dev/shm": "ok",
+        "/proc/devices": "ok",
+        "/proc/driver/nvidia/params": "ok",
+        "/proc/driver/nvidia/version": "ok",
+        "/proc/self/maps": "ok",
+        "/sys/bus/pci/devices": "ok"
+      },
+      "LD_LIBRARY_PATH": "/usr/lib64-nvidia",
+      "memlock": [
+        8388608,
+        8388608
+      ],
+      "uid": 0,
+      "libcuda": "libcuda.so.1",
+      "cuInit": "0 no error",
+      "torch_cuda": true,
+      "torch_warnings": []
+    },
+    "caps": {
+      "variant": "caps",
+      "applied": "caps",
+      "open": {
+        "/dev/nvidia-caps": "ok",
+        "/dev/nvidia-caps/nvidia-cap1": "ok",
+        "/dev/nvidia-caps/nvidia-cap2": "ok",
+        "/dev/nvidia-uvm": "ok",
+        "/dev/nvidia-uvm-tools": "ok",
+        "/dev/nvidia0": "ok",
+        "/dev/nvidiactl": "ok",
+        "/dev/shm": "ok",
+        "/proc/devices": "ok",
+        "/proc/driver/nvidia/params": "ok",
+        "/proc/driver/nvidia/version": "ok",
+        "/proc/self/maps": "ok",
+        "/sys/bus/pci/devices": "ok"
+      },
+      "LD_LIBRARY_PATH": "/usr/lib64-nvidia",
+      "memlock": [
+        8388608,
+        8388608
+      ],
+      "uid": 0,
+      "libcuda": "libcuda.so.1",
+      "cuInit": "0 no error",
+      "torch_cuda": true,
+      "torch_warnings": []
+    },
+    "view-keepcaps": {
+      "variant": "view-keepcaps",
+      "applied": "namespace",
+      "open": {
+        "/dev/nvidia-caps": "ok",
+        "/dev/nvidia-caps/nvidia-cap1": "ok",
+        "/dev/nvidia-caps/nvidia-cap2": "ok",
+        "/dev/nvidia-uvm": "ok",
+        "/dev/nvidia-uvm-tools": "ok",
+        "/dev/nvidia0": "ok",
+        "/dev/nvidiactl": "ok",
+        "/dev/shm": "ok",
+        "/proc/devices": "ok",
+        "/proc/driver/nvidia/params": "ok",
+        "/proc/driver/nvidia/version": "ok",
+        "/proc/self/maps": "ok",
+        "/sys/bus/pci/devices": "ok"
+      },
+      "LD_LIBRARY_PATH": "/usr/lib64-nvidia",
+      "memlock": [
+        8388608,
+        8388608
+      ],
+      "uid": 0,
+      "libcuda": "libcuda.so.1",
+      "cuInit": "304 OS call failed or operation not supported on this OS",
+      "torch_cuda": false,
+      "torch_warnings": [
+        "CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)"
+      ]
+    },
+    "view": {
+      "variant": "view",
+      "applied": "namespace",
+      "open": {
+        "/dev/nvidia-caps": "ok",
+        "/dev/nvidia-caps/nvidia-cap1": "ok",
+        "/dev/nvidia-caps/nvidia-cap2": "ok",
+        "/dev/nvidia-uvm": "ok",
+        "/dev/nvidia-uvm-tools": "ok",
+        "/dev/nvidia0": "ok",
+        "/dev/nvidiactl": "ok",
+        "/dev/shm": "ok",
+        "/proc/devices": "ok",
+        "/proc/driver/nvidia/params": "ok",
+        "/proc/driver/nvidia/version": "ok",
+        "/proc/self/maps": "ok",
+        "/sys/bus/pci/devices": "ok"
+      },
+      "LD_LIBRARY_PATH": "/usr/lib64-nvidia",
+      "memlock": [
+        8388608,
+        8388608
+      ],
+      "uid": 0,
+      "libcuda": "libcuda.so.1",
+      "cuInit": "304 OS call failed or operation not supported on this OS",
+      "torch_cuda": false,
+      "torch_warnings": [
+        "CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)"
+      ]
+    },
+    "view-wide": {
+      "variant": "view-wide",
+      "applied": "namespace",
+      "open": {
+        "/dev/nvidia-caps": "ok",
+        "/dev/nvidia-caps/nvidia-cap1": "ok",
+        "/dev/nvidia-caps/nvidia-cap2": "ok",
+        "/dev/nvidia-uvm": "ok",
+        "/dev/nvidia-uvm-tools": "ok",
+        "/dev/nvidia0": "ok",
+        "/dev/nvidiactl": "ok",
+        "/dev/shm": "ok",
+        "/proc/devices": "ok",
+        "/proc/driver/nvidia/params": "ok",
+        "/proc/driver/nvidia/version": "ok",
+        "/proc/self/maps": "ok",
+        "/sys/bus/pci/devices": "ok"
+      },
+      "LD_LIBRARY_PATH": "/usr/lib64-nvidia",
+      "memlock": [
+        8388608,
+        8388608
+      ],
+      "uid": 0,
+      "libcuda": "libcuda.so.1",
+      "cuInit": "304 OS call failed or operation not supported on this OS",
+      "torch_cuda": false,
+      "torch_warnings": [
+        "CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)"
+      ]
+    },
+    "view-rw": {
+      "variant": "view-rw",
+      "applied": "namespace",
+      "open": {
+        "/dev/nvidia-caps": "ok",
+        "/dev/nvidia-caps/nvidia-cap1": "ok",
+        "/dev/nvidia-caps/nvidia-cap2": "ok",
+        "/dev/nvidia-uvm": "ok",
+        "/dev/nvidia-uvm-tools": "ok",
+        "/dev/nvidia0": "ok",
+        "/dev/nvidiactl": "ok",
+        "/dev/shm": "ok",
+        "/proc/devices": "ok",
+        "/proc/driver/nvidia/params": "ok",
+        "/proc/driver/nvidia/version": "ok",
+        "/proc/self/maps": "ok",
+        "/sys/bus/pci/devices": "ok"
+      },
+      "LD_LIBRARY_PATH": "/usr/lib64-nvidia",
+      "memlock": [
+        8388608,
+        8388608
+      ],
+      "uid": 0,
+      "libcuda": "libcuda.so.1",
+      "cuInit": "0 no error",
+      "torch_cuda": true,
+      "torch_warnings": []
+    },
+    "fs": {
+      "variant": "fs",
+      "applied": {
+        "fs": "namespace-user",
+        "net": "open"
+      },
+      "open": {
+        "/dev/nvidia-caps": "ok",
+        "/dev/nvidia-caps/nvidia-cap1": "ok",
+        "/dev/nvidia-caps/nvidia-cap2": "ok",
+        "/dev/nvidia-uvm": "ok",
+        "/dev/nvidia-uvm-tools": "ok",
+        "/dev/nvidia0": "ok",
+        "/dev/nvidiactl": "ok",
+        "/dev/shm": "ok",
+        "/proc/devices": "ok",
+        "/proc/driver/nvidia/params": "ok",
+        "/proc/driver/nvidia/version": "ok",
+        "/proc/self/maps": "ok",
+        "/sys/bus/pci/devices": "ok"
+      },
+      "LD_LIBRARY_PATH": "/usr/lib64-nvidia",
+      "memlock": [
+        8388608,
+        8388608
+      ],
+      "uid": 0,
+      "libcuda": "libcuda.so.1",
+      "cuInit": "0 no error",
+      "torch_cuda": true,
+      "torch_warnings": []
+    },
+    "full": {
+      "variant": "full",
+      "applied": {
+        "fs": "namespace-user",
+        "net": "seccomp"
+      },
+      "open": {
+        "/dev/nvidia-caps": "ok",
+        "/dev/nvidia-caps/nvidia-cap1": "ok",
+        "/dev/nvidia-caps/nvidia-cap2": "ok",
+        "/dev/nvidia-uvm": "ok",
+        "/dev/nvidia-uvm-tools": "ok",
+        "/dev/nvidia0": "ok",
+        "/dev/nvidiactl": "ok",
+        "/dev/shm": "ok",
+        "/proc/devices": "ok",
+        "/proc/driver/nvidia/params": "ok",
+        "/proc/driver/nvidia/version": "ok",
+        "/proc/self/maps": "ok",
+        "/sys/bus/pci/devices": "ok"
+      },
+      "LD_LIBRARY_PATH": "/usr/lib64-nvidia",
+      "memlock": [
+        8388608,
+        8388608
+      ],
+      "uid": 0,
+      "libcuda": "libcuda.so.1",
+      "cuInit": "0 no error",
+      "torch_cuda": true,
+      "torch_warnings": []
+    }
+  }
+}

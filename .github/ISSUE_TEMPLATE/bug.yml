@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in nodecage or nodecage-comfyui does not work as documented.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: Smallest steps, manifest or workflow that shows the problem.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Error output; for ComfyUI also `python -m nodecage_comfy status`.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: nodecage version
+      placeholder: "0.1.0 or git commit"
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Linux distribution and kernel (`uname -r`), Python, PyTorch, GPU and driver, Docker/Colab/bare metal.
+    validations:
+      required: true

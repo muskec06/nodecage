@@ -1,0 +1,22 @@
+[plugin]
+name = "big_a"
+version = "0.1.0"
+entry = "plugin.py:big_a"
+vram_mb = 3500          # network + 3000 MB ballast + activations
+
+[[inputs]]
+topic = "frames"
+shape = [512, 512, 3]
+dtype = "uint8"
+
+[[outputs]]
+topic = "logits"
+shape = [21, 512, 512]
+dtype = "float16"
+
+[args]
+model = "tiny"
+ballast_mb = 3000
+
+[permissions]
+fs_read = [".", "..", "../../vision"]  # shared code: ../big.py imports ../../vision/stages.py

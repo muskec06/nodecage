@@ -1,0 +1,48 @@
+{
+ "filenames": [
+  true,
+  [
+   "golden_00001.png",
+   "golden_00001.mp4"
+  ]
+ ],
+ "frame_count": 3,
+ "image": {
+  "dtype": "float32",
+  "max": 1.0,
+  "mean": 0.395476,
+  "min": 0.0,
+  "sha256": "7318929be19ba6bc",
+  "shape": [
+   3,
+   64,
+   96,
+   3
+  ],
+  "std": 0.284451
+ },
+ "ui": {
+  "gifs": [
+   {
+    "filename": "golden_00001.mp4",
+    "format": "video/h264-mp4",
+    "frame_rate": 8,
+    "subfolder": "",
+    "type": "output",
+    "workflow": "golden_00001.png"
+   }
+  ]
+ },
+ "video_info": {
+  "loaded_duration": 0.75,
+  "loaded_fps": 4.0,
+  "loaded_frame_count": 3,
+  "loaded_height": 64,
+  "loaded_width": 96,
+  "source_duration": 0.75,
+  "source_fps": 8.0,
+  "source_frame_count": 6,
+  "source_height": 64,
+  "source_width": 96
+ }
+}

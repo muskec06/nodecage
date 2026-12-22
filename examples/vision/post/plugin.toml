@@ -1,0 +1,17 @@
+[plugin]
+name = "post"
+version = "0.1.0"
+entry = "plugin.py:post"
+
+[[inputs]]
+topic = "logits"
+shape = [21, 512, 512]
+dtype = "float16"
+
+[[outputs]]
+topic = "result"
+shape = [4]
+dtype = "float64"
+
+[permissions]
+fs_read = [".", ".."]  # shared code: ../stages.py

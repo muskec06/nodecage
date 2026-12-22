@@ -1,0 +1,9 @@
+none               CUDA OK     
+full               CUDA OK     
+full-plugin-env    CUDA OK     
+unix-sockets       CUDA OK     
+no-seccomp         CUDA OK     
+seccomp-base       CUDA OK     
+no-fs              CUDA OK     
+full (strace)      CUDA OK     
+saved results/2026-12-09-sec06f2-diag.json

@@ -1,0 +1,93 @@
+{
+  "bench": "comfy_bench",
+  "date": "2026-12-07",
+  "machine": {
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "torch": "2.14.1+cu130"
+  },
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "iters": 20,
+  "startup_s": {
+    "inprocess": 7.6,
+    "isolated": 342.6
+  },
+  "sandbox_fs": [
+    "namespace-user"
+  ],
+  "nodes": {
+    "GrowMaskWithBlur 64px": {
+      "inprocess": {
+        "median_ms": 1.803,
+        "p90_ms": 1.892
+      },
+      "isolated": {
+        "error": "KeyError: 'GrowMaskWithBlur'"
+      }
+    },
+    "ImageConcanate 64px": {
+      "inprocess": {
+        "median_ms": 0.485,
+        "p90_ms": 0.524
+      },
+      "isolated": {
+        "error": "KeyError: 'ImageConcanate'"
+      }
+    },
+    "CannyEdgePreprocessor 64px": {
+      "inprocess": {
+        "median_ms": 0.81,
+        "p90_ms": 0.856
+      },
+      "isolated": {
+        "error": "KeyError: 'CannyEdgePreprocessor'"
+      }
+    },
+    "VHS_VideoCombine(8 frames) 64px": {
+      "inprocess": {
+        "median_ms": 23.621,
+        "p90_ms": 25.661
+      },
+      "isolated": {
+        "error": "KeyError: 'VHS_VideoCombine'"
+      }
+    },
+    "GrowMaskWithBlur 512px": {
+      "inprocess": {
+        "median_ms": 7.132,
+        "p90_ms": 7.36
+      },
+      "isolated": {
+        "error": "KeyError: 'GrowMaskWithBlur'"
+      }
+    },
+    "ImageConcanate 512px": {
+      "inprocess": {
+        "median_ms": 3.197,
+        "p90_ms": 3.251
+      },
+      "isolated": {
+        "error": "KeyError: 'ImageConcanate'"
+      }
+    },
+    "CannyEdgePreprocessor 512px": {
+      "inprocess": {
+        "median_ms": 11.271,
+        "p90_ms": 12.489
+      },
+      "isolated": {
+        "error": "KeyError: 'CannyEdgePreprocessor'"
+      }
+    },
+    "VHS_VideoCombine(8 frames) 512px": {
+      "inprocess": {
+        "median_ms": 185.993,
+        "p90_ms": 202.724
+      },
+      "isolated": {
+        "error": "KeyError: 'VHS_VideoCombine'"
+      }
+    }
+  }
+}

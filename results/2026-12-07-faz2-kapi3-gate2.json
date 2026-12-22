@@ -1,0 +1,154 @@
+{
+  "device": "cuda",
+  "python": "3.13.16",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "torch": "2.14.1+cu130",
+  "gpu": "Tesla T4",
+  "landlock_abi": 0,
+  "namespace_available": true,
+  "checks": {
+    "nodes.targets_proxied": true,
+    "nodes.model_node_skipped": true,
+    "nodes.kjnodes_grow_mask_matches_golden": true,
+    "nodes.kjnodes_image_concat_matches_golden": true,
+    "nodes.controlnet_aux_canny_matches_golden": true,
+    "nodes.vhs_video_roundtrip_matches_golden": true,
+    "crash.crash_reported": true,
+    "crash.works_after_restart": true,
+    "crash.comfyui_alive": true,
+    "sandbox.every_worker_restricted": true,
+    "api.ran": false
+  },
+  "nodes": {
+    "startup_s": 47.5,
+    "proxied_nodes": 298,
+    "sandbox_fs": [
+      "namespace-user"
+    ],
+    "golden_diffs": {},
+    "parts": {
+      "nodes": {
+        "targets_proxied": true,
+        "model_node_skipped": true,
+        "kjnodes_grow_mask_matches_golden": true,
+        "kjnodes_image_concat_matches_golden": true,
+        "controlnet_aux_canny_matches_golden": true,
+        "vhs_video_roundtrip_matches_golden": true
+      },
+      "crash": {
+        "crash_reported": true,
+        "works_after_restart": true,
+        "comfyui_alive": true
+      },
+      "sandbox": {
+        "every_worker_restricted": true
+      }
+    }
+  },
+  "passed": false,
+  "api": {
+    "failed": "nodes not registered: ['CannyEdgePreprocessor', 'ImageConcanate', 'GrowMaskWithBlur', 'VHS_VideoCombine']",
+    "log_tails": {
+      "isolated/server.log": "nodecage/.comfy/ComfyUI/comfy/sd.py\", line 6, in <module>\n    from comfy import model_management\n  File \"/content/nodecage/.comfy/ComfyUI/comfy/model_management.py\", line 341, in <module>\n    total_vram = get_total_memory(get_torch_device()) / (1024 * 1024)\n                                  ~~~~~~~~~~~~~~~~^^\n  File \"/content/nodecage/.comfy/ComfyUI/comfy/model_management.py\", line 194, in get_torch_device\n    return torch.device(torch.cuda.current_device())\n                        ~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py\", line 1267, in current_device\n    _lazy_init()\n    ~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py\", line 591, in _lazy_init\n    torch._C._cuda_init()\n    ~~~~~~~~~~~~~~~~~~~^^\nRuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS\n\u001b[32m[INFO]\u001b[0m \nImport times for custom nodes:\n\u001b[32m[INFO]\u001b[0m  334.4 seconds: /tmp/nc-gate2-api-4aqzt3dm/isolated/custom_nodes/nodecage\n\u001b[32m[INFO]\u001b[0m \n\u001b[32m[INFO]\u001b[0m Using RAM pressure cache.\n\u001b[32m[INFO]\u001b[0m ComfyUI is developed by Comfy Org. We also offer commercial products to deploy ComfyUI as scalable cloud endpoints. Visit platform.comfy.org/ascii for more information.\n\u001b[32m[INFO]\u001b[0m Starting server\n\n\u001b[32m[INFO]\u001b[0m To see the GUI go to: http://127.0.0.1:42835\n",
+      "isolated/run/logs/ComfyUI-KJNodes.log": "y_args\", []))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/content/nodecage/adapters/comfyui/nodecage_comfy/worker.py\", line 46, in boot\n    import nodes\n  File \"/content/nodecage/.comfy/ComfyUI/nodes.py\", line 23, in <module>\n    import comfy.diffusers_load\n  File \"/content/nodecage/.comfy/ComfyUI/comfy/diffusers_load.py\", line 3, in <module>\n    import comfy.sd\n  File \"/content/nodecage/.comfy/ComfyUI/comfy/sd.py\", line 6, in <module>\n    from comfy import model_management\n  File \"/content/nodecage/.comfy/ComfyUI/comfy/model_management.py\", line 341, in <module>\n    total_vram = get_total_memory(get_torch_device()) / (1024 * 1024)\n                                  ~~~~~~~~~~~~~~~~^^\n  File \"/content/nodecage/.comfy/ComfyUI/comfy/model_management.py\", line 194, in get_torch_device\n    return torch.device(torch.cuda.current_device())\n                        ~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py\", line 1267, in current_device\n    _lazy_init()\n    ~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py\", line 591, in _lazy_init\n    torch._C._cuda_init()\n    ~~~~~~~~~~~~~~~~~~~^^\nRuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS\n",
+      "isolated/run/logs/ComfyUI-VideoHelperSuite.log": "y_args\", []))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/content/nodecage/adapters/comfyui/nodecage_comfy/worker.py\", line 46, in boot\n    import nodes\n  File \"/content/nodecage/.comfy/ComfyUI/nodes.py\", line 23, in <module>\n    import comfy.diffusers_load\n  File \"/content/nodecage/.comfy/ComfyUI/comfy/diffusers_load.py\", line 3, in <module>\n    import comfy.sd\n  File \"/content/nodecage/.comfy/ComfyUI/comfy/sd.py\", line 6, in <module>\n    from comfy import model_management\n  File \"/content/nodecage/.comfy/ComfyUI/comfy/model_management.py\", line 341, in <module>\n    total_vram = get_total_memory(get_torch_device()) / (1024 * 1024)\n                                  ~~~~~~~~~~~~~~~~^^\n  File \"/content/nodecage/.comfy/ComfyUI/comfy/model_management.py\", line 194, in get_torch_device\n    return torch.device(torch.cuda.current_device())\n                        ~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py\", line 1267, in current_device\n    _lazy_init()\n    ~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py\", line 591, in _lazy_init\n    torch._C._cuda_init()\n    ~~~~~~~~~~~~~~~~~~~^^\nRuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS\n",
+      "isolated/run/logs/comfyui_controlnet_aux.log": "y_args\", []))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/content/nodecage/adapters/comfyui/nodecage_comfy/worker.py\", line 46, in boot\n    import nodes\n  File \"/content/nodecage/.comfy/ComfyUI/nodes.py\", line 23, in <module>\n    import comfy.diffusers_load\n  File \"/content/nodecage/.comfy/ComfyUI/comfy/diffusers_load.py\", line 3, in <module>\n    import comfy.sd\n  File \"/content/nodecage/.comfy/ComfyUI/comfy/sd.py\", line 6, in <module>\n    from comfy import model_management\n  File \"/content/nodecage/.comfy/ComfyUI/comfy/model_management.py\", line 341, in <module>\n    total_vram = get_total_memory(get_torch_device()) / (1024 * 1024)\n                                  ~~~~~~~~~~~~~~~~^^\n  File \"/content/nodecage/.comfy/ComfyUI/comfy/model_management.py\", line 194, in get_torch_device\n    return torch.device(torch.cuda.current_device())\n                        ~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py\", line 1267, in current_device\n    _lazy_init()\n    ~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py\", line 591, in _lazy_init\n    torch._C._cuda_init()\n    ~~~~~~~~~~~~~~~~~~~^^\nRuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS\n"
+    },
+    "checks": {
+      "ran": false
+    }
+  },
+  "overhead": {
+    "bench": "comfy_bench",
+    "date": "2026-12-07",
+    "machine": {
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "cpu_count": 2,
+      "torch": "2.14.1+cu130"
+    },
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "iters": 20,
+    "startup_s": {
+      "inprocess": 7.6,
+      "isolated": 342.6
+    },
+    "sandbox_fs": [
+      "namespace-user"
+    ],
+    "nodes": {
+      "GrowMaskWithBlur 64px": {
+        "inprocess": {
+          "median_ms": 1.803,
+          "p90_ms": 1.892
+        },
+        "isolated": {
+          "error": "KeyError: 'GrowMaskWithBlur'"
+        }
+      },
+      "ImageConcanate 64px": {
+        "inprocess": {
+          "median_ms": 0.485,
+          "p90_ms": 0.524
+        },
+        "isolated": {
+          "error": "KeyError: 'ImageConcanate'"
+        }
+      },
+      "CannyEdgePreprocessor 64px": {
+        "inprocess": {
+          "median_ms": 0.81,
+          "p90_ms": 0.856
+        },
+        "isolated": {
+          "error": "KeyError: 'CannyEdgePreprocessor'"
+        }
+      },
+      "VHS_VideoCombine(8 frames) 64px": {
+        "inprocess": {
+          "median_ms": 23.621,
+          "p90_ms": 25.661
+        },
+        "isolated": {
+          "error": "KeyError: 'VHS_VideoCombine'"
+        }
+      },
+      "GrowMaskWithBlur 512px": {
+        "inprocess": {
+          "median_ms": 7.132,
+          "p90_ms": 7.36
+        },
+        "isolated": {
+          "error": "KeyError: 'GrowMaskWithBlur'"
+        }
+      },
+      "ImageConcanate 512px": {
+        "inprocess": {
+          "median_ms": 3.197,
+          "p90_ms": 3.251
+        },
+        "isolated": {
+          "error": "KeyError: 'ImageConcanate'"
+        }
+      },
+      "CannyEdgePreprocessor 512px": {
+        "inprocess": {
+          "median_ms": 11.271,
+          "p90_ms": 12.489
+        },
+        "isolated": {
+          "error": "KeyError: 'CannyEdgePreprocessor'"
+        }
+      },
+      "VHS_VideoCombine(8 frames) 512px": {
+        "inprocess": {
+          "median_ms": 185.993,
+          "p90_ms": 202.724
+        },
+        "isolated": {
+          "error": "KeyError: 'VHS_VideoCombine'"
+        }
+      }
+    }
+  }
+}

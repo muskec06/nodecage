@@ -1,0 +1,20 @@
+[plugin]
+name = "probe"
+version = "0.1.0"
+entry = "plugin.py:probe"
+description = "Tries forbidden and permitted actions once and writes what happened"
+
+[[outputs]]
+topic = "probe"
+shape = [4]
+dtype = "float32"
+slots = 2
+
+[permissions]
+fs_read = ["."]      # own folder only (plus Python and system libraries)
+fs_write = []        # run dir and the private TMPDIR are always writable
+network = "none"
+
+[args]
+# set by the caller: report (json path in the run dir), secret (a file it must not read),
+# home_file (a path in $HOME it must not create); cuda = true also tries a CUDA op

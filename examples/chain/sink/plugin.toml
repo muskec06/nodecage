@@ -1,0 +1,12 @@
+[plugin]
+name = "sink"
+version = "0.1.0"
+entry = "plugin.py:sink"
+
+[[inputs]]
+topic = "processed"
+shape = [3, 256, 256]
+dtype = "float32"
+
+[permissions]
+fs_write = ["/tmp"]

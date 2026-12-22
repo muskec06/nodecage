@@ -1,0 +1,1 @@
+ca93edc compare_setup: seed pip into the V4 venv (Colab has no ensurepip) and reuse the system torch

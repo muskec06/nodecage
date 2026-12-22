@@ -1,0 +1,53 @@
+{
+  "env": {
+    "device": "cuda",
+    "machine": "x86_64",
+    "python": "3.13.16"
+  },
+  "runs": {
+    "inprocess": [
+      {
+        "startup_s": 9.4,
+        "first_run_s": 0.51
+      },
+      {
+        "startup_s": 9.6,
+        "first_run_s": 0.5
+      }
+    ],
+    "isolated": [
+      {
+        "startup_s": 28.3,
+        "first_run_s": 0.65
+      },
+      {
+        "startup_s": 28.9,
+        "first_run_s": 0.62
+      }
+    ],
+    "isolated-cached": [
+      {
+        "startup_s": 9.3,
+        "first_run_s": 19.61
+      },
+      {
+        "startup_s": 9.3,
+        "first_run_s": 19.79
+      }
+    ]
+  },
+  "median": {
+    "inprocess": {
+      "startup_s": 9.6,
+      "first_run_s": 0.51
+    },
+    "isolated": {
+      "startup_s": 28.9,
+      "first_run_s": 0.65
+    },
+    "isolated-cached": {
+      "startup_s": 9.3,
+      "first_run_s": 19.79
+    }
+  }
+}

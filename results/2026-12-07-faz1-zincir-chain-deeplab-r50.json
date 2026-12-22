@@ -1,0 +1,45 @@
+{
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "gpu": "Tesla T4",
+    "vram_mb": 14912
+  },
+  "config": {
+    "device": "cuda",
+    "model": "deeplab-r50",
+    "size": 512,
+    "iters": 100,
+    "warmup": 10,
+    "depth": 3
+  },
+  "results": {
+    "inproc": {
+      "latency_ms": 124.659,
+      "latency_p95_ms": 127.629,
+      "throughput_fps": 8.0,
+      "errors": 0,
+      "device_used_mb": 624.9,
+      "setup_s": 2.54
+    },
+    "bus": {
+      "latency_ms": 130.911,
+      "latency_p95_ms": 134.484,
+      "throughput_fps": 7.2,
+      "errors": 0,
+      "device_used_mb": 1274.9,
+      "setup_s": 3.19,
+      "overhead_pct": 5.0
+    },
+    "socket": {
+      "latency_ms": 149.451,
+      "latency_p95_ms": 157.448,
+      "throughput_fps": 7.0,
+      "errors": 0,
+      "device_used_mb": 1408.9,
+      "setup_s": 4.69,
+      "overhead_pct": 19.9
+    }
+  }
+}

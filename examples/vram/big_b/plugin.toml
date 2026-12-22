@@ -1,0 +1,22 @@
+[plugin]
+name = "big_b"
+version = "0.1.0"
+entry = "plugin.py:big_b"
+vram_mb = 3500
+
+[[inputs]]
+topic = "logits"
+shape = [21, 512, 512]
+dtype = "float16"
+
+[[outputs]]
+topic = "result"
+shape = [4]
+dtype = "float64"
+
+[args]
+model = "tiny"
+ballast_mb = 3000
+
+[permissions]
+fs_read = [".", "..", "../../vision"]  # shared code: ../big.py imports ../../vision/stages.py

@@ -1,0 +1,12 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 10 files:  10%|█         | 1/10 [00:00<00:01,  8.80it/s]Fetching 10 files:  70%|███████   | 7/10 [00:00<00:00, 34.64it/s]Fetching 10 files: 100%|██████████| 10/10 [00:01<00:00,  5.56it/s]
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:00,  8.51it/s]Fetching 6 files:  67%|██████▋   | 4/6 [00:00<00:00,  5.04it/s]Fetching 6 files: 100%|██████████| 6/6 [00:12<00:00,  2.71s/it]Fetching 6 files: 100%|██████████| 6/6 [00:12<00:00,  2.11s/it]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:00,  8.29it/s]Fetching 7 files:  71%|███████▏  | 5/7 [00:00<00:00, 23.91it/s]Fetching 7 files:  86%|████████▌ | 6/7 [00:15<00:00, 23.91it/s]Fetching 7 files: 100%|██████████| 7/7 [00:24<00:00,  4.57s/it]Fetching 7 files: 100%|██████████| 7/7 [00:24<00:00,  3.47s/it]
+== inprocess
+   startup 23.94 s · total median 619.93 ms · rss 2391.7 MB · vram 3816 MB · top1 20/20 · guard +-21.0% (2.309 ms/call)
+== nodecage
+   startup 26.78 s · total median 658.14 ms · rss 5811.4 MB · vram 4286 MB · top1 20/20 · guard +26.0% (6.386 ms/call)
+== http
+   startup 30.39 s · total median 621.57 ms · rss 5941.9 MB · vram 4286 MB · top1 20/20 · guard +-8.6% (6.602 ms/call)
+same answers in all modes: True
+wrote results/2026-12-08-llm-t4-llm.json

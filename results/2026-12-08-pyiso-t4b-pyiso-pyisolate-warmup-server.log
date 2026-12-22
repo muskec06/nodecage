@@ -1,0 +1,104 @@
+INFO:root:Setting output directory to: /tmp/nodecage-pyiso-warmup/pyisolate/output
+Setting output directory to: /tmp/nodecage-pyiso-warmup/pyisolate/output
+INFO:root:Setting input directory to: /tmp/nodecage-pyiso-warmup/pyisolate/input
+Setting input directory to: /tmp/nodecage-pyiso-warmup/pyisolate/input
+INFO:root:Setting user directory to: /tmp/nodecage-pyiso-warmup/pyisolate/user
+Setting user directory to: /tmp/nodecage-pyiso-warmup/pyisolate/user
+INFO:root:
+
+WARNING:root:WARNING: Potential Error in code: Torch already imported, torch should never be imported before this point.
+WARNING: Potential Error in code: Torch already imported, torch should never be imported before this point.
+aimdo: /project/src-posix/cuda-funchooks.c:52:DEBUG:aimdo_setup_hooks: hooks successfully installed
+aimdo: /project/src/control.c:151:INFO:comfy-aimdo inited for GPU: Tesla T4 (VRAM: 14912 MB)
+INFO:root:DynamicVRAM support detected and enabled
+DynamicVRAM support detected and enabled
+INFO:root:Python version: 3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]
+Python version: 3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]
+INFO:root:ComfyUI version: 0.20.1
+ComfyUI version: 0.20.1
+INFO:root:comfy-aimdo version: 0.3.0
+comfy-aimdo version: 0.3.0
+INFO:root:comfy-kitchen version: 0.2.42
+comfy-kitchen version: 0.2.42
+INFO:root:Setting temp directory to: /tmp/nodecage-pyiso-warmup/pyisolate/temp/temp
+Setting temp directory to: /tmp/nodecage-pyiso-warmup/pyisolate/temp/temp
+INFO:root:ComfyUI frontend version: 1.42.15
+ComfyUI frontend version: 1.42.15
+INFO:root:[Prompt Server] web root: /usr/local/lib/python3.13/dist-packages/comfyui_frontend_package/static
+[Prompt Server] web root: /usr/local/lib/python3.13/dist-packages/comfyui_frontend_package/static
+INFO:root:Asset seeder disabled
+Asset seeder disabled
+INFO:root:][ Loaded Whitelist: 0 nodes allowed.
+][ Loaded Whitelist: 0 nodes allowed.
+INFO:comfy.isolation:][ Loading isolated node: comfyui_controlnet_aux (torch_share [x], sealed [ ], sandboxed [x])
+][ Loading isolated node: comfyui_controlnet_aux (torch_share [x], sealed [ ], sandboxed [x])
+INFO:comfy.isolation.proxies.web_directory_proxy:][ WebDirectoryCache: registered proxy for comfyui_controlnet_aux
+][ WebDirectoryCache: registered proxy for comfyui_controlnet_aux
+bwrap: Can't mount proc on /newroot/proc: Permission denied
+WARNING:comfy.isolation:][ comfyui_controlnet_aux metadata discovery failed, skipping isolated load: Child failed to connect within timeout for comfyui_controlnet_aux
+][ comfyui_controlnet_aux metadata discovery failed, skipping isolated load: Child failed to connect within timeout for comfyui_controlnet_aux
+INFO:comfy.isolation:][ Loading isolated node: __pycache__ (torch_share [x], sealed [ ], sandboxed [x])
+][ Loading isolated node: __pycache__ (torch_share [x], sealed [ ], sandboxed [x])
+INFO:comfy.isolation.proxies.web_directory_proxy:][ WebDirectoryCache: registered proxy for __pycache__
+][ WebDirectoryCache: registered proxy for __pycache__
+warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?
+Using CPython 3.13.16 interpreter at: /usr/bin/python3
+Creating virtual environment with seed packages at: /content/nodecage/.pyiso/ComfyUI/.pyisolate_venvs/pycache
+ + pip==26.3
+Activate with: source /content/nodecage/.pyiso/ComfyUI/.pyisolate_venvs/pycache/bin/activate
+bwrap: Can't mount proc on /newroot/proc: Permission denied
+WARNING:comfy.isolation:][ __pycache__ metadata discovery failed, skipping isolated load: Child failed to connect within timeout for __pycache__
+][ __pycache__ metadata discovery failed, skipping isolated load: Child failed to connect within timeout for __pycache__
+INFO:comfy.isolation:][ Loading isolated node: comfyui-videohelpersuite (torch_share [x], sealed [ ], sandboxed [x])
+][ Loading isolated node: comfyui-videohelpersuite (torch_share [x], sealed [ ], sandboxed [x])
+INFO:comfy.isolation.proxies.web_directory_proxy:][ WebDirectoryCache: registered proxy for comfyui-videohelpersuite
+][ WebDirectoryCache: registered proxy for comfyui-videohelpersuite
+bwrap: Can't mount proc on /newroot/proc: Permission denied
+WARNING:comfy.isolation:][ comfyui-videohelpersuite metadata discovery failed, skipping isolated load: Child failed to connect within timeout for comfyui-videohelpersuite
+][ comfyui-videohelpersuite metadata discovery failed, skipping isolated load: Child failed to connect within timeout for comfyui-videohelpersuite
+INFO:comfy.isolation:][ Loading isolated node: nodecage-probe (torch_share [x], sealed [ ], sandboxed [x])
+][ Loading isolated node: nodecage-probe (torch_share [x], sealed [ ], sandboxed [x])
+INFO:comfy.isolation.proxies.web_directory_proxy:][ WebDirectoryCache: registered proxy for nodecage-probe
+][ WebDirectoryCache: registered proxy for nodecage-probe
+bwrap: Can't mount proc on /newroot/proc: Permission denied
+WARNING:comfy.isolation:][ nodecage-probe metadata discovery failed, skipping isolated load: Child failed to connect within timeout for nodecage-probe
+][ nodecage-probe metadata discovery failed, skipping isolated load: Child failed to connect within timeout for nodecage-probe
+INFO:comfy.isolation:][ Loading isolated node: comfyui-kjnodes (torch_share [x], sealed [ ], sandboxed [x])
+][ Loading isolated node: comfyui-kjnodes (torch_share [x], sealed [ ], sandboxed [x])
+INFO:comfy.isolation.proxies.web_directory_proxy:][ WebDirectoryCache: registered proxy for comfyui-kjnodes
+][ WebDirectoryCache: registered proxy for comfyui-kjnodes
+bwrap: Can't mount proc on /newroot/proc: Permission denied
+WARNING:comfy.isolation:][ comfyui-kjnodes metadata discovery failed, skipping isolated load: Child failed to connect within timeout for comfyui-kjnodes
+][ comfyui-kjnodes metadata discovery failed, skipping isolated load: Child failed to connect within timeout for comfyui-kjnodes
+WARNING:root:][ REJECTED: Node 'websocket_image_save.py' is blocked by security policy (not whitelisted/isolated).
+][ REJECTED: Node 'websocket_image_save.py' is blocked by security policy (not whitelisted/isolated).
+INFO:root:
+Import times for isolated custom nodes:
+
+Import times for isolated custom nodes:
+INFO:root:  30.0 seconds: /content/nodecage/.pyiso/ComfyUI/custom_nodes/nodecage_probe (0)
+  30.0 seconds: /content/nodecage/.pyiso/ComfyUI/custom_nodes/nodecage_probe (0)
+INFO:root:  30.1 seconds: /content/nodecage/.pyiso/ComfyUI/custom_nodes/__pycache__ (0)
+  30.1 seconds: /content/nodecage/.pyiso/ComfyUI/custom_nodes/__pycache__ (0)
+INFO:root:  31.0 seconds: /content/nodecage/.pyiso/ComfyUI/custom_nodes/ComfyUI-KJNodes (0)
+  31.0 seconds: /content/nodecage/.pyiso/ComfyUI/custom_nodes/ComfyUI-KJNodes (0)
+INFO:root:  31.1 seconds: /content/nodecage/.pyiso/ComfyUI/custom_nodes/ComfyUI-VideoHelperSuite (0)
+  31.1 seconds: /content/nodecage/.pyiso/ComfyUI/custom_nodes/ComfyUI-VideoHelperSuite (0)
+INFO:root:  31.6 seconds: /content/nodecage/.pyiso/ComfyUI/custom_nodes/comfyui_controlnet_aux (0)
+  31.6 seconds: /content/nodecage/.pyiso/ComfyUI/custom_nodes/comfyui_controlnet_aux (0)
+INFO:root:
+
+ERROR:root:Failed to initialize database. Please ensure you have installed the latest requirements. If the error persists, please report this as in future the database will be required: (sqlite3.OperationalError) unable to open database file
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+Failed to initialize database. Please ensure you have installed the latest requirements. If the error persists, please report this as in future the database will be required: (sqlite3.OperationalError) unable to open database file
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+INFO:root:Disabling intermediate node cache.
+Disabling intermediate node cache.
+INFO:root:Starting server
+
+Starting server
+
+INFO:root:To see the GUI go to: http://127.0.0.1:57843
+To see the GUI go to: http://127.0.0.1:57843
+/usr/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 15 leaked semaphore objects to clean up at shutdown: {'/mp-0r37vywk', '/mp-6n7sy_xr', '/mp-t8u0nm33', '/mp-qrij1fxr', '/mp-_ko6s4lo', '/mp-fhwvibrn', '/mp-ptzxmh61', '/mp-m8lycgh3', '/mp-cskeni8e', '/mp-51hhjxdc', '/mp-q9a8tiqs', '/mp-4ecvhz27', '/mp-ez3il08d', '/mp-8vvq_edo', '/mp-kn4dtx2u'}
+  warnings.warn(

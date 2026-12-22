@@ -1,0 +1,8 @@
+empty              inproc    0.001 ms (handler 0.000) | nodecage    0.239 ms (handler 0.001, overhead 0.237) | +0.238 ms
+touch-none         inproc    0.001 ms (handler 0.000) | nodecage    0.534 ms (handler 0.001, overhead 0.532) | +0.533 ms
+gpu-argmax         inproc    0.042 ms (handler 0.041) | nodecage    1.014 ms (handler 0.274, overhead 0.742) | +0.972 ms
+cpu-argmax         inproc    0.483 ms (handler 0.482) | nodecage    1.115 ms (handler 0.548, overhead 0.563) | +0.632 ms
+busy-touch-none    inproc    0.007 ms (handler 0.003) | nodecage   20.651 ms (handler 0.002, overhead 20.648) | +20.644 ms
+busy-gpu-argmax    inproc   20.638 ms (handler 20.630) | nodecage   21.365 ms (handler 0.303, overhead 21.067) | +0.727 ms
+wrote results/2026-12-08-rpc-t4-rpc.json
+[W1208 08:10:18.724230927 CudaIPCTypes.cpp:16] Producer process has been terminated before all shared CUDA tensors released. See Note [Sharing CUDA tensors]

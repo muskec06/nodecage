@@ -1,0 +1,117 @@
+{
+  "env": {
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "cpu": "x86_64",
+    "torch": "2.14.1+cu130",
+    "iters": 200,
+    "busy_ms": 30.0,
+    "busy_unit_ms": 0.756,
+    "note": "",
+    "tensor_bytes": 607744
+  },
+  "results": {
+    "empty": {
+      "inprocess": {
+        "total_ms": 0.001,
+        "handler_ms": 0.0,
+        "overhead_ms": 0.0,
+        "p90_total_ms": 0.001,
+        "gpu_left_after_ms": 0.006
+      },
+      "nodecage": {
+        "total_ms": 0.239,
+        "handler_ms": 0.001,
+        "overhead_ms": 0.237,
+        "p90_total_ms": 0.268,
+        "gpu_left_after_ms": 0.041
+      },
+      "extra_vs_inprocess_ms": 0.238
+    },
+    "touch-none": {
+      "inprocess": {
+        "total_ms": 0.001,
+        "handler_ms": 0.0,
+        "overhead_ms": 0.0,
+        "p90_total_ms": 0.001,
+        "gpu_left_after_ms": 0.006
+      },
+      "nodecage": {
+        "total_ms": 0.534,
+        "handler_ms": 0.001,
+        "overhead_ms": 0.532,
+        "p90_total_ms": 0.617,
+        "gpu_left_after_ms": 0.033
+      },
+      "extra_vs_inprocess_ms": 0.533
+    },
+    "gpu-argmax": {
+      "inprocess": {
+        "total_ms": 0.042,
+        "handler_ms": 0.041,
+        "overhead_ms": 0.001,
+        "p90_total_ms": 0.053,
+        "gpu_left_after_ms": 0.01
+      },
+      "nodecage": {
+        "total_ms": 1.014,
+        "handler_ms": 0.274,
+        "overhead_ms": 0.742,
+        "p90_total_ms": 1.183,
+        "gpu_left_after_ms": 0.036
+      },
+      "extra_vs_inprocess_ms": 0.972
+    },
+    "cpu-argmax": {
+      "inprocess": {
+        "total_ms": 0.483,
+        "handler_ms": 0.482,
+        "overhead_ms": 0.002,
+        "p90_total_ms": 0.547,
+        "gpu_left_after_ms": 0.022
+      },
+      "nodecage": {
+        "total_ms": 1.115,
+        "handler_ms": 0.548,
+        "overhead_ms": 0.563,
+        "p90_total_ms": 1.205,
+        "gpu_left_after_ms": 0.036
+      },
+      "extra_vs_inprocess_ms": 0.632
+    },
+    "busy-touch-none": {
+      "inprocess": {
+        "total_ms": 0.007,
+        "handler_ms": 0.003,
+        "overhead_ms": 0.004,
+        "p90_total_ms": 0.009,
+        "gpu_left_after_ms": 20.269
+      },
+      "nodecage": {
+        "total_ms": 20.651,
+        "handler_ms": 0.002,
+        "overhead_ms": 20.648,
+        "p90_total_ms": 21.2,
+        "gpu_left_after_ms": 0.051
+      },
+      "extra_vs_inprocess_ms": 20.644
+    },
+    "busy-gpu-argmax": {
+      "inprocess": {
+        "total_ms": 20.638,
+        "handler_ms": 20.63,
+        "overhead_ms": 0.007,
+        "p90_total_ms": 20.934,
+        "gpu_left_after_ms": 0.076
+      },
+      "nodecage": {
+        "total_ms": 21.365,
+        "handler_ms": 0.303,
+        "overhead_ms": 21.067,
+        "p90_total_ms": 21.705,
+        "gpu_left_after_ms": 0.074
+      },
+      "extra_vs_inprocess_ms": 0.727
+    }
+  }
+}

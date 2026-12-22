@@ -1,0 +1,187 @@
+{
+ "fs_method": "namespace",
+ "results": [
+  {
+   "variant": "none",
+   "available": true,
+   "alloc": true
+  },
+  {
+   "variant": "full",
+   "applied": {
+    "fs": "namespace-user",
+    "net": "seccomp",
+    "signals": "seccomp",
+    "trace": "seccomp",
+    "unix": "seccomp",
+    "warnings": []
+   },
+   "available": false,
+   "error": "RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS",
+   "stderr_tail": "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py:228: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)\n  return torch._C._cuda_getDeviceCount() > 0\n"
+  },
+  {
+   "variant": "full-plugin-env",
+   "applied": {
+    "fs": "namespace-user",
+    "net": "seccomp",
+    "signals": "seccomp",
+    "trace": "seccomp",
+    "unix": "seccomp",
+    "warnings": []
+   },
+   "available": false,
+   "error": "RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS",
+   "stderr_tail": "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py:228: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)\n  return torch._C._cuda_getDeviceCount() > 0\n"
+  },
+  {
+   "variant": "unix-sockets",
+   "applied": {
+    "fs": "namespace-user",
+    "net": "seccomp",
+    "signals": "seccomp",
+    "trace": "seccomp",
+    "unix": "open",
+    "warnings": []
+   },
+   "available": true,
+   "alloc": true
+  },
+  {
+   "variant": "no-seccomp",
+   "applied": {
+    "fs": "namespace-user",
+    "net": "seccomp",
+    "signals": "seccomp",
+    "trace": "seccomp",
+    "unix": "seccomp",
+    "warnings": []
+   },
+   "available": true,
+   "alloc": true
+  },
+  {
+   "variant": "seccomp-base",
+   "applied": {
+    "fs": "namespace-user",
+    "net": "seccomp",
+    "signals": "seccomp",
+    "trace": "seccomp",
+    "unix": "seccomp",
+    "warnings": []
+   },
+   "available": true,
+   "alloc": true
+  },
+  {
+   "variant": "no-fs",
+   "applied": {
+    "fs": "namespace (diag: skipped)",
+    "net": "seccomp",
+    "signals": "seccomp",
+    "trace": "seccomp",
+    "unix": "seccomp",
+    "warnings": []
+   },
+   "available": false,
+   "error": "RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS",
+   "stderr_tail": "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py:228: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)\n  return torch._C._cuda_getDeviceCount() > 0\n"
+  },
+  {
+   "variant": "full (strace)",
+   "applied": {
+    "fs": "namespace-user",
+    "net": "seccomp",
+    "signals": "seccomp",
+    "trace": "seccomp",
+    "unix": "seccomp",
+    "warnings": []
+   },
+   "available": false,
+   "error": "RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS",
+   "stderr_tail": "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py:228: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)\n  return torch._C._cuda_getDeviceCount() > 0\n",
+   "failing_syscalls": [
+    "9338  newfstatat(AT_FDCWD, \"\", 0x7ffc05ba7900, 0) = -1 ENOENT (No such file or directory)",
+    "9338  newfstatat(AT_FDCWD, \"/env/python\", 0x7ffc05ba7900, 0) = -1 ENOENT (No such file or directory)",
+    "9338  openat(AT_FDCWD, \"/env/python\", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = -1 ENOENT (No such file or directory)",
+    "9338  openat(AT_FDCWD, \"/env/python\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)",
+    "9338  newfstatat(AT_FDCWD, \"/usr/lib/python313.zip\", 0x7ffc05ba7900, 0) = -1 ENOENT (No such file or directory)",
+    "9338  openat(AT_FDCWD, \"/usr/lib/python313.zip\", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = -1 ENOENT (No such file or directory)",
+    "9338  openat(AT_FDCWD, \"/usr/lib/python313.zip\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)",
+    "9338  ioctl(3, TCGETS, 0x7ffc05ba7b30)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "9338  newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/foreach_mm/__init__.cpython-313-x86_64-linux-gnu.so\", 0x7ffc05ba8100, 0) = -1 ENOENT (No such file or directory)",
+    "9338  newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/foreach_mm/__init__.abi3.so\", 0x7ffc05ba8100, 0) = -1 ENOENT (No such file or directory)",
+    "9338  newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/foreach_mm/__init__.so\", 0x7ffc05ba8100, 0) = -1 ENOENT (No such file or directory)",
+    "9338  ioctl(3, TCGETS, 0x7ffc05ba7e70)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "9338  ioctl(3, TCGETS, 0x7ffc05ba7730)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "9338  newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/norm/__init__.cpython-313-x86_64-linux-gnu.so\", 0x7ffc05ba8100, 0) = -1 ENOENT (No such file or directory)",
+    "9338  newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/norm/__init__.abi3.so\", 0x7ffc05ba8100, 0) = -1 ENOENT (No such file or directory)",
+    "9338  newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/norm/__init__.so\", 0x7ffc05ba8100, 0) = -1 ENOENT (No such file or directory)",
+    "9338  ioctl(3, TCGETS, 0x7ffc05ba7e70)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "9338  ioctl(3, TCGETS, 0x7ffc05ba7730)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "9338  ioctl(3, TCGETS, 0x7ffc05ba6ff0)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "9338  ioctl(3, TCGETS, 0x7ffc05ba68b0)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "9338  newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/polar/__init__.cpython-313-x86_64-linux-gnu.so\", 0x7ffc05ba8100, 0) = -1 ENOENT (No such file or directory)",
+    "9338  newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/polar/__init__.abi3.so\", 0x7ffc05ba8100, 0) = -1 ENOENT (No such file or directory)",
+    "9338  newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/polar/__init__.so\", 0x7ffc05ba8100, 0) = -1 ENOENT (No such file or directory)",
+    "9338  ioctl(3, TCGETS, 0x7ffc05ba7e70)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "9338  ioctl(3, TCGETS, 0x7ffc05ba7730)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "9338  ioctl(3, TCGETS, 0x7ffc05ba6b40)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "9338  newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/scatter_add/__init__.cpython-313-x86_64-linux-gnu.so\", 0x7ffc05ba8100, 0) = -1 ENOENT (No such file or directory)",
+    "9338  newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/scatter_add/__init__.abi3.so\", 0x7ffc05ba8100, 0) = -1 ENOENT (No such file or directory)",
+    "9338  newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/scatter_add/__init__.so\", 0x7ffc05ba8100, 0) = -1 ENOENT (No such file or directory)",
+    "9338  ioctl(3, TCGETS, 0x7ffc05ba7e70)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "9338  ioctl(3, TCGETS, 0x7ffc05ba7730)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "9338  ioctl(3, TCGETS, 0x7ffc05ba6ff0)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "9338  newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/sum/__init__.cpython-313-x86_64-linux-gnu.so\", 0x7ffc05ba8100, 0) = -1 ENOENT (No such file or directory)",
+    "9338  newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/sum/__init__.abi3.so\", 0x7ffc05ba8100, 0) = -1 ENOENT (No such file or directory)",
+    "9338  newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/sum/__init__.so\", 0x7ffc05ba8100, 0) = -1 ENOENT (No such file or directory)",
+    "9338  ioctl(3, TCGETS, 0x7ffc05ba7e70)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "9338  ioctl(3, TCGETS, 0x7ffc05ba7730)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "9338  newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/topk/__init__.cpython-313-x86_64-linux-gnu.so\", 0x7ffc05ba8100, 0) = -1 ENOENT (No such file or directory)",
+    "9338  newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/topk/__init__.abi3.so\", 0x7ffc05ba8100, 0) = -1 ENOENT (No such file or directory)",
+    "9338  newfstatat(AT_FDCWD, \"/usr/local/lib/python3.13/dist-packages/torch/_native/ops/topk/__init__.so\", 0x7ffc05ba8100, 0) = -1 ENOENT (No such file or directory)",
+    "9338  ioctl(3, TCGETS, 0x7ffc05ba7e70)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "9338  ioctl(3, TCGETS, 0x7ffc05ba7730)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "9338  ioctl(3, TCGETS, 0x7ffc05ba6ff0)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "9338  ioctl(3, TCGETS, 0x7ffc05ba9560)  = -1 ENOTTY (Inappropriate ioctl for device)",
+    "9338  openat(AT_FDCWD, \"/dev/shm/cuda_injection_path_shm\", O_RDWR|O_NOFOLLOW|O_CLOEXEC) = -1 ENOENT (No such file or directory)",
+    "9338  openat(AT_FDCWD, \"/root/.nv/nvidia-application-profile-globals-rc\", O_RDONLY) = -1 ENOENT (No such file or directory)",
+    "9338  openat(AT_FDCWD, \"/root/.nv/nvidia-application-profiles-rc\", O_RDONLY) = -1 ENOENT (No such file or directory)",
+    "9338  openat(AT_FDCWD, \"/root/.nv/nvidia-application-profiles-rc.d\", O_RDONLY) = -1 ENOENT (No such file or directory)",
+    "9338  openat(AT_FDCWD, \"/etc/nvidia/nvidia-application-profiles-rc\", O_RDONLY) = -1 ENOENT (No such file or directory)",
+    "9338  openat(AT_FDCWD, \"/etc/nvidia/nvidia-application-profiles-rc.d/\", O_RDONLY) = -1 ENOENT (No such file or directory)",
+    "9338  openat(AT_FDCWD, \"/usr/share/nvidia/nvidia-application-profiles-580.82.07-rc\", O_RDONLY) = -1 ENOENT (No such file or directory)",
+    "9338  openat(AT_FDCWD, \"/usr/share/nvidia/nvidia-application-profiles-rc\", O_RDONLY) = -1 ENOENT (No such file or directory)",
+    "9338  socket(AF_UNIX, SOCK_SEQPACKET|SOCK_CLOEXEC, 0) = -1 EACCES (Permission denied)",
+    "9338  readlink(\"/proc\", 0x7ffc05ba8cc0, 1023) = -1 EINVAL (Invalid argument)",
+    "9338  readlink(\"/proc/9338\", 0x7ffc05ba8cc0, 1023) = -1 EINVAL (Invalid argument)",
+    "9338  readlink(\"/usr\", 0x7ffc05ba8cc0, 1023) = -1 EINVAL (Invalid argument)",
+    "9338  readlink(\"/usr/bin\", 0x7ffc05ba8cc0, 1023) = -1 EINVAL (Invalid argument)",
+    "9338  readlink(\"/usr/bin/python3.13\", 0x7ffc05ba8cc0, 1023) = -1 EINVAL (Invalid argument)",
+    "9338  unlink(\"/dev/char/195:255\")       = -1 ENOENT (No such file or directory)",
+    "9338  symlink(\"../nvidiactl\", \"/dev/char/195:255\") = -1 ENOENT (No such file or directory)",
+    "9338  stat(\"/dev/char/195:255\", 0x7ffc05ba9040) = -1 ENOENT (No such file or directory)",
+    "9338  stat(\"/proc/driver/nvidia/gpus/0000:00:04.0/numa_status\", 0x7ffc05ba9260) = -1 ENOENT (No such file or directory)",
+    "9338  unlink(\"/dev/char/195:255\")       = -1 ENOENT (No such file or directory)",
+    "9338  symlink(\"../nvidiactl\", \"/dev/char/195:255\") = -1 ENOENT (No such file or directory)",
+    "9338  stat(\"/dev/char/195:255\", 0x7ffc05ba9600) = -1 ENOENT (No such file or directory)",
+    "9338  stat(\"/proc/driver/nvidia/gpus/0000:00:04.0/numa_status\", 0x7ffc05ba9820) = -1 ENOENT (No such file or directory)",
+    "9338  unlink(\"/dev/char/241:0\")         = -1 ENOENT (No such file or directory)",
+    "9338  symlink(\"../nvidia-uvm\", \"/dev/char/241:0\") = -1 ENOENT (No such file or directory)",
+    "9338  stat(\"/dev/char/241:0\", 0x7ffc05ba9930) = -1 ENOENT (No such file or directory)",
+    "9338  unlink(\"/dev/char/195:0\")         = -1 ENOENT (No such file or directory)",
+    "9338  symlink(\"../nvidia0\", \"/dev/char/195:0\") = -1 ENOENT (No such file or directory)",
+    "9338  stat(\"/dev/char/195:0\", 0x7ffc05ba68a0) = -1 ENOENT (No such file or directory)",
+    "9338  unlink(\"/dev/char/195:0\")         = -1 ENOENT (No such file or directory)",
+    "9338  symlink(\"../nvidia0\", \"/dev/char/195:0\") = -1 ENOENT (No such file or directory)",
+    "9338  stat(\"/dev/char/195:0\", 0x7ffc05ba7aa0) = -1 ENOENT (No such file or directory)",
+    "9338  unlink(\"/dev/char/195:0\")         = -1 ENOENT (No such file or directory)",
+    "9338  symlink(\"../nvidia0\", \"/dev/char/195:0\") = -1 ENOENT (No such file or directory)",
+    "9338  stat(\"/dev/char/195:0\", 0x7ffc05ba7aa0) = -1 ENOENT (No such file or directory)",
+    "9338  mkdir(\"/root\", 0700)              = -1 EROFS (Read-only file system)",
+    "9338  socket(AF_UNIX, SOCK_SEQPACKET|SOCK_CLOEXEC, 0) = -1 EACCES (Permission denied)"
+   ]
+  }
+ ]
+}

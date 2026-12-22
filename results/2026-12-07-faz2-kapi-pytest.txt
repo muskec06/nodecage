@@ -1,0 +1,46 @@
+.sF                                                                      [100%]
+=================================== FAILURES ===================================
+_________________ test_cuda_plugin_works_sandboxed[namespace] __________________
+
+tmp_path = PosixPath('/tmp/nc-hztvwgmb'), fs_method = 'namespace'
+
+    @pytest.mark.parametrize("fs_method", FS_METHODS)
+    @pytest.mark.gpu
+    def test_cuda_plugin_works_sandboxed(tmp_path: Path, fs_method: str) -> None:
+        """GPU device files and CUDA IPC pools stay usable while files and network are denied."""
+>       res, status = _run(tmp_path, backend="cuda", fs_method=fs_method)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_sandbox.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/nc-hztvwgmb'), mode = 'require', network = 'none'
+backend = 'cuda', fs_method = 'namespace'
+
+    def _run(
+        tmp_path: Path,
+        mode: str = "require",
+        network: str = "none",
+        backend: str = "shm",
+        fs_method: str = "auto",
+    ) -> tuple[dict[str, str], dict]:
+        pytest.importorskip("torch")
+        folder, paths = _make(tmp_path, network, backend)
+        if backend == "cuda":
+            paths["cuda"] = "1"
+        run_dir = tmp_path / "run"
+        report = run_dir / "report.json"
+        m = load(folder / "plugin.toml").with_overrides(args={**paths, "report": str(report)})
+        with Host(run_dir, sandbox=mode, sandbox_fs=fs_method) as host:
+            host.spawn_manifest(m)
+            deadline = time.monotonic() + 60
+            while not report.exists():
+>               assert time.monotonic() < deadline, host.tail("probe")
+E               AssertionError: ['  File "/content/nodecage/src/nodecage/pool.py", line 128, in __init__', '    raise PoolError("cuda backend requeste...ernally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)', '  return torch._C._cuda_getDeviceCount() > 0', ...]
+E               assert 2288.149080101 < 2288.129401921
+E                +  where 2288.149080101 = <built-in function monotonic>()
+E                +    where <built-in function monotonic> = time.monotonic
+
+tests/test_sandbox.py:128: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_sandbox.py::test_cuda_plugin_works_sandboxed[namespace] - A...

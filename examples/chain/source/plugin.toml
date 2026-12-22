@@ -1,0 +1,14 @@
+[plugin]
+name = "source"
+version = "0.1.0"
+entry = "plugin.py:source"
+description = "Synthetic frames with a known pattern"
+
+[[outputs]]
+topic = "frames"
+shape = [3, 256, 256]
+dtype = "float32"
+slots = 4
+
+[args]
+period = 0.0

@@ -1,0 +1,21 @@
+[plugin]
+name = "model"
+version = "0.1.0"
+entry = "plugin.py:model"
+vram_mb = 1024
+
+[[inputs]]
+topic = "frames"
+shape = [512, 512, 3]
+dtype = "uint8"
+
+[[outputs]]
+topic = "logits"
+shape = [21, 512, 512]
+dtype = "float16"
+
+[args]
+model = "tiny"   # or "deeplab-mbv3", "deeplab-r50" (needs torchvision)
+
+[permissions]
+fs_read = [".", ".."]  # shared code: ../stages.py

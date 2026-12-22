@@ -1,0 +1,7 @@
+comfy_setup: ComfyUI @ 237920dcce
+comfy_setup: custom_nodes/ComfyUI-KJNodes @ a0fc6e47bd
+comfy_setup: custom_nodes/ComfyUI-VideoHelperSuite @ 775ae691ec
+comfy_setup: custom_nodes/comfyui_controlnet_aux @ c2655d2970
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+albumentations 2.0.8 requires albucore==0.0.24, but you have albucore 0.3.13 which is incompatible.
+comfy_setup: OK (torch 2.14.1+cu130)

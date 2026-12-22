@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+target/
+dist/
+build/
+*.egg-info/
+.env
+/tmp/
+out/
+*.log
+/.comfy/
+.pyiso/
+.v4/
+.compat/

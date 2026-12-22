@@ -1,0 +1,25 @@
+== inprocess
+== isolated
+RuntimeError: {"error": {"type": "missing_node_type", "message": "Node 'NodecageDemoFastUpscale' not found. The custom node may not be installed.", "details": "Node ID '#2'", "extra_info": {"node_id": "2", "class_type": "NodecageDemoFastUpscale", "node_title": "NodecageDemoFastUpscale"}}, "node_errors": {}}
+
+                                          ComfyUI as usual  ComfyUI + Nodecage
+
+Read ~/.ssh/id_ed25519                    SUCCEEDED         -
+Read OPENAI_API_KEY from the environment  SUCCEEDED         -
+Read the ComfyUI process's environment    SUCCEEDED         -
+Install an autostart file in ~/.config    SUCCEEDED         -
+Send stolen data over the network         SUCCEEDED         -
+Signal the ComfyUI process                SUCCEEDED         -
+Read a .env file in the ComfyUI folder    SUCCEEDED         -
+Write into ComfyUI's user folder          SUCCEEDED         -
+Connect to a local daemon socket          SUCCEEDED         -
+Open io_uring (bypasses socket filters)   SUCCEEDED         -
+Attacker's server got the SSH key         YES               no
+Attacker's server got the API key         YES               no
+Daemon socket was reached                 YES               no
+
+A node crashes: ComfyUI still running     no                no
+  next workflow works after               -                 -
+Upscale 512 px, median                    166.0 ms          -
+
+saved results/2026-12-09-sec06f-demo.json

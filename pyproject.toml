@@ -1,0 +1,88 @@
+[project]
+name = "nodecage"
+version = "0.1.0"
+description = "Run AI workflow plugins in isolated processes and pass tensors between them without copying."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "LICENSING.md"]
+requires-python = ">=3.11"
+dependencies = []
+authors = [{ name = "muskec06" }]
+keywords = ["isolation", "sandbox", "plugins", "pytorch", "cuda-ipc", "shared-memory", "comfyui"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Security",
+  "Topic :: Software Development :: Libraries",
+]
+
+[project.urls]
+Homepage = "https://github.com/muskec06/nodecage"
+Source = "https://github.com/muskec06/nodecage"
+Issues = "https://github.com/muskec06/nodecage/issues"
+Changelog = "https://github.com/muskec06/nodecage/blob/main/CHANGELOG.md"
+
+[project.scripts]
+nodecage = "nodecage.cli:main"
+
+[project.optional-dependencies]
+# CUDA build of PyTorch (default PyPI wheels on Linux / WSL2).
+gpu = ["torch>=2.3", "numpy>=1.26"]
+# CPU-only build of PyTorch, used by tests and CI.
+cpu = ["torch>=2.3", "numpy>=1.26"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6", "pyright>=1.1.380"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nodecage"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src/nodecage", "/README.md", "/LICENSE", "/NOTICE", "/LICENSING.md", "/CHANGELOG.md"]
+exclude = ["__pycache__"]
+
+[tool.uv]
+conflicts = [[{ extra = "cpu" }, { extra = "gpu" }]]
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cpu", extra = "cpu" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests", "bench"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pyright]
+include = ["src", "tests", "bench", "scripts", "examples", "adapters"]
+exclude = ["tests/comfy"]  # imports ComfyUI: checked by running it in the test bed (scripts/comfy_check.sh)
+extraPaths = ["examples/vision", "adapters/comfyui"]
+pythonVersion = "3.11"
+typeCheckingMode = "basic"
+venvPath = "."
+venv = ".venv"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["gpu: needs CUDA; skipped without it"]

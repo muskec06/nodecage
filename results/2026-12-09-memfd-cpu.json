@@ -1,0 +1,50 @@
+{
+ "what": "06c3 memfd pools vs named shm pools, CPU (cloud, 4 cores), 2 rounds each, same machine and session",
+ "commands": [
+  "bench/gpu_bus_bench.py --device cpu --iters 30",
+  "bench/rpc_bench.py --device cpu --iters 200"
+ ],
+ "bus_ms_median": {
+  "old": [
+   0.732,
+   0.445
+  ],
+  "new": [
+   0.497,
+   0.439
+  ]
+ },
+ "rpc_extra_ms": {
+  "old": [
+   {
+    "empty": 0.072,
+    "touch-none": 0.161,
+    "gpu-argmax": 0.272,
+    "cpu-argmax": 0.233
+   },
+   {
+    "empty": 0.074,
+    "touch-none": 0.172,
+    "gpu-argmax": 0.253,
+    "cpu-argmax": 0.232
+   }
+  ],
+  "new": [
+   {
+    "empty": 0.073,
+    "touch-none": 0.168,
+    "gpu-argmax": 0.255,
+    "cpu-argmax": 0.239
+   },
+   {
+    "empty": 0.073,
+    "touch-none": 0.161,
+    "gpu-argmax": 0.238,
+    "cpu-argmax": 0.222
+   }
+  ]
+ },
+ "old": "5d7a611+c4d4d4b (named /dev/shm blocks)",
+ "new": "memfd + seals + SCM_RIGHTS",
+ "gpu": "not measured"
+}

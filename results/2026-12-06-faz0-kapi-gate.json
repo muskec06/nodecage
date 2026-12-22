@@ -1,0 +1,39 @@
+{
+  "python": "3.13.16",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "chain": {
+    "device": "cuda",
+    "shape": [
+      3,
+      1024,
+      1024
+    ],
+    "checks": {
+      "chain_runs": true,
+      "middle_restarted": true,
+      "stream_resumed": true,
+      "host_alive": true,
+      "neighbours_untouched": true,
+      "data_correct": true,
+      "in_order_no_duplicates": true,
+      "no_slot_leak": true
+    },
+    "startup_s": 3.22,
+    "fps_before_kill": 1041.6,
+    "recovery_s": 4.69,
+    "frames": 284,
+    "frame_gap_around_kill": 19939
+  },
+  "bench": {
+    "file": "results/2026-12-06-faz0-kapi.json",
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "checks": {
+      "gpu_ipc_no_errors": true,
+      "bus_no_errors": true,
+      "socket_copy_at_least_5x": true
+    },
+    "socket_over_gpu_ipc": 235.2
+  },
+  "passed": true
+}

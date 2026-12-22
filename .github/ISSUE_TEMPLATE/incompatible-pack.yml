@@ -1,0 +1,42 @@
+name: Incompatible ComfyUI node pack
+description: A custom node pack fails, behaves differently or is much slower when isolated.
+labels: [compatibility]
+body:
+  - type: input
+    id: pack
+    attributes:
+      label: Node pack
+      description: Name and repository URL (and commit, if known).
+    validations:
+      required: true
+  - type: input
+    id: nodes
+    attributes:
+      label: Affected nodes
+      placeholder: "e.g. GrowMaskWithBlur, ImageConcanate"
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What goes wrong
+      options:
+        - Pack does not load / nodes missing
+        - Node fails with an error
+        - Output differs from in-process
+        - Much slower than in-process
+        - Sandbox blocks something the pack needs (files, network)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details and logs
+      description: Error text, `python -m nodecage_comfy status` output, the relevant part of nodecage.toml.
+      render: text
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: nodecage version, ComfyUI commit, Linux kernel (`uname -r`), Python, PyTorch, GPU.
+    validations:
+      required: true

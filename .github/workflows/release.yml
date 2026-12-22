@@ -1,0 +1,37 @@
+# Publish both packages to PyPI when a v* tag is pushed.
+# OFF until the maintainer enables it: create the PyPI projects with trusted publishing for this
+# repository (environment "pypi"), then set the repository variable PYPI_PUBLISH=true.
+name: release
+on:
+  push:
+    tags: ["v*"]
+jobs:
+  build:
+    if: vars.PYPI_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      - run: bash scripts/package_check.sh
+      - name: tag matches the package versions
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          ls dist/nodecage-"$v"-py3-none-any.whl dist/nodecage_comfyui-"$v"-py3-none-any.whl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write  # trusted publishing: no token stored in the repository
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

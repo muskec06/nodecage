@@ -1,0 +1,7 @@
+pyiso_setup: ComfyUI @ 61dbc1aeb7
+pyiso_setup: custom_nodes/ComfyUI-KJNodes @ a0fc6e47bd
+pyiso_setup: custom_nodes/ComfyUI-VideoHelperSuite @ 775ae691ec
+pyiso_setup: custom_nodes/comfyui_controlnet_aux @ c2655d2970
+pyiso_setup: OK (torch 2.14.1+cu130 pyisolate 0.10.2, bubblewrap 0.9.0)
+compare_setup: v4 ComfyUI @ b904e2e5fd
+compare_setup: OK (v4 venv torch 2.14.1+cu130)

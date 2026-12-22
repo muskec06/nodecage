@@ -1,0 +1,56 @@
+name: check
+on:
+  push:
+    # the working branch mirrors main: running both queued two macOS jobs for one commit, and
+    # the second was cancelled after waiting 15 min for a runner
+    branches: [main]
+  pull_request:
+jobs:
+  linux:
+    name: linux (py${{ matrix.python }}) - full check
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: bash scripts/setup.sh
+      - run: bash scripts/check.sh
+      - if: failure()
+        run: cat /tmp/nodecage-check.log
+  portable:
+    # Linux is the target; here only the portable parts are expected to pass
+    # (descriptor, shm pool; bus/host need AF_UNIX and are skipped on Windows).
+    name: ${{ matrix.os }} - portable tests
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      - run: bash scripts/setup.sh
+      - run: uv run --extra cpu pytest -ra
+  package:
+    name: build + install wheels in a clean venv
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      - run: bash scripts/package_check.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/

@@ -1,0 +1,38 @@
+[project]
+name = "nodecage-comfyui"
+version = "0.1.0"
+description = "Run unmodified ComfyUI custom node packs in isolated nodecage processes"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "LICENSING.md"]
+dependencies = ["nodecage>=0.1,<0.2"]
+authors = [{ name = "muskec06" }]
+keywords = ["comfyui", "custom-nodes", "isolation", "sandbox", "nodecage"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Security",
+]
+
+[project.urls]
+Homepage = "https://github.com/muskec06/nodecage/tree/main/adapters/comfyui"
+Source = "https://github.com/muskec06/nodecage"
+Issues = "https://github.com/muskec06/nodecage/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["nodecage_comfy"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"custom_node/nodecage/__init__.py" = "nodecage_comfy/custom_node/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["/nodecage_comfy", "/custom_node", "/README.md", "/LICENSE", "/NOTICE", "/LICENSING.md"]
+exclude = ["__pycache__"]

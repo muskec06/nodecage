@@ -1,0 +1,1 @@
+3854dbf Add T4 comparison run 2; bench: pyisolate mode with bubblewrap off; plan LLM pipeline step

@@ -1,0 +1,24 @@
+Phase 2 gate (cuda)
+  PASS  nodes.targets_proxied
+  PASS  nodes.model_node_skipped
+  PASS  nodes.kjnodes_grow_mask_matches_golden
+  PASS  nodes.kjnodes_image_concat_matches_golden
+  PASS  nodes.controlnet_aux_canny_matches_golden
+  PASS  nodes.vhs_video_roundtrip_matches_golden
+  PASS  crash.crash_reported
+  PASS  crash.works_after_restart
+  PASS  crash.comfyui_alive
+  PASS  sandbox.every_worker_restricted
+  PASS  api.same_outputs
+  PASS  api.packs_isolated
+  sandbox: landlock abi 0, namespace True, applied ['namespace-user']
+  overhead GrowMaskWithBlur 64px                  {'inprocess_ms': 2.521, 'isolated_ms': 4.282, 'overhead_ms': 1.761, 'overhead_pct': 69.9}
+  overhead ImageConcanate 64px                    {'inprocess_ms': 0.722, 'isolated_ms': 2.132, 'overhead_ms': 1.41, 'overhead_pct': 195.3}
+  overhead CannyEdgePreprocessor 64px             {'inprocess_ms': 1.01, 'isolated_ms': 2.378, 'overhead_ms': 1.368, 'overhead_pct': 135.4}
+  overhead VHS_VideoCombine(8 frames) 64px        {'inprocess_ms': 31.984, 'isolated_ms': 25.23, 'overhead_ms': -6.754, 'overhead_pct': -21.1}
+  overhead GrowMaskWithBlur 512px                 {'inprocess_ms': 11.414, 'isolated_ms': 11.791, 'overhead_ms': 0.377, 'overhead_pct': 3.3}
+  overhead ImageConcanate 512px                   {'inprocess_ms': 3.344, 'isolated_ms': 12.556, 'overhead_ms': 9.212, 'overhead_pct': 275.5}
+  overhead CannyEdgePreprocessor 512px            {'inprocess_ms': 17.709, 'isolated_ms': 17.286, 'overhead_ms': -0.423, 'overhead_pct': -2.4}
+  overhead VHS_VideoCombine(8 frames) 512px       {'inprocess_ms': 184.783, 'isolated_ms': 283.85, 'overhead_ms': 99.067, 'overhead_pct': 53.6}
+gate: PASS
+saved results/2026-12-07-faz2-kapi5-gate2.json

@@ -1,0 +1,129 @@
+Phase 2 gate (cuda)
+  PASS  nodes.targets_proxied
+  PASS  nodes.model_node_skipped
+  PASS  nodes.kjnodes_grow_mask_matches_golden
+  PASS  nodes.kjnodes_image_concat_matches_golden
+  PASS  nodes.controlnet_aux_canny_matches_golden
+  PASS  nodes.vhs_video_roundtrip_matches_golden
+  PASS  crash.crash_reported
+  PASS  crash.works_after_restart
+  PASS  crash.comfyui_alive
+  PASS  sandbox.every_worker_restricted
+  FAIL  api.ran
+--- api failed:
+server did not start
+--- isolated/server.log:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/content/nodecage/adapters/comfyui/nodecage_comfy/worker.py", line 46, in boot
+    import nodes
+  File "/content/nodecage/.comfy/ComfyUI/nodes.py", line 23, in <module>
+    import comfy.diffusers_load
+  File "/content/nodecage/.comfy/ComfyUI/comfy/diffusers_load.py", line 3, in <module>
+    import comfy.sd
+  File "/content/nodecage/.comfy/ComfyUI/comfy/sd.py", line 6, in <module>
+    from comfy import model_management
+  File "/content/nodecage/.comfy/ComfyUI/comfy/model_management.py", line 341, in <module>
+    total_vram = get_total_memory(get_torch_device()) / (1024 * 1024)
+                                  ~~~~~~~~~~~~~~~~^^
+  File "/content/nodecage/.comfy/ComfyUI/comfy/model_management.py", line 194, in get_torch_device
+    return torch.device(torch.cuda.current_device())
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py", line 1267, in current_device
+    _lazy_init()
+    ~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py", line 591, in _lazy_init
+    torch._C._cuda_init()
+    ~~~~~~~~~~~~~~~~~~~^^
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS
+--- nodecage: start #56 at 2026-12-07 12:09:14
+
+--- isolated/run/logs/ComfyUI-KJNodes.log:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/content/nodecage/adapters/comfyui/nodecage_comfy/worker.py", line 46, in boot
+    import nodes
+  File "/content/nodecage/.comfy/ComfyUI/nodes.py", line 23, in <module>
+    import comfy.diffusers_load
+  File "/content/nodecage/.comfy/ComfyUI/comfy/diffusers_load.py", line 3, in <module>
+    import comfy.sd
+  File "/content/nodecage/.comfy/ComfyUI/comfy/sd.py", line 6, in <module>
+    from comfy import model_management
+  File "/content/nodecage/.comfy/ComfyUI/comfy/model_management.py", line 341, in <module>
+    total_vram = get_total_memory(get_torch_device()) / (1024 * 1024)
+                                  ~~~~~~~~~~~~~~~~^^
+  File "/content/nodecage/.comfy/ComfyUI/comfy/model_management.py", line 194, in get_torch_device
+    return torch.device(torch.cuda.current_device())
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py", line 1267, in current_device
+    _lazy_init()
+    ~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py", line 591, in _lazy_init
+    torch._C._cuda_init()
+    ~~~~~~~~~~~~~~~~~~~^^
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS
+--- nodecage: start #83 at 2026-12-07 12:14:01
+
+--- isolated/run/logs/ComfyUI-VideoHelperSuite.log:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/content/nodecage/adapters/comfyui/nodecage_comfy/worker.py", line 46, in boot
+    import nodes
+  File "/content/nodecage/.comfy/ComfyUI/nodes.py", line 23, in <module>
+    import comfy.diffusers_load
+  File "/content/nodecage/.comfy/ComfyUI/comfy/diffusers_load.py", line 3, in <module>
+    import comfy.sd
+  File "/content/nodecage/.comfy/ComfyUI/comfy/sd.py", line 6, in <module>
+    from comfy import model_management
+  File "/content/nodecage/.comfy/ComfyUI/comfy/model_management.py", line 341, in <module>
+    total_vram = get_total_memory(get_torch_device()) / (1024 * 1024)
+                                  ~~~~~~~~~~~~~~~~^^
+  File "/content/nodecage/.comfy/ComfyUI/comfy/model_management.py", line 194, in get_torch_device
+    return torch.device(torch.cuda.current_device())
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py", line 1267, in current_device
+    _lazy_init()
+    ~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py", line 591, in _lazy_init
+    torch._C._cuda_init()
+    ~~~~~~~~~~~~~~~~~~~^^
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS
+--- nodecage: start #83 at 2026-12-07 12:14:00
+
+--- isolated/run/logs/comfyui_controlnet_aux.log:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/content/nodecage/adapters/comfyui/nodecage_comfy/worker.py", line 46, in boot
+    import nodes
+  File "/content/nodecage/.comfy/ComfyUI/nodes.py", line 23, in <module>
+    import comfy.diffusers_load
+  File "/content/nodecage/.comfy/ComfyUI/comfy/diffusers_load.py", line 3, in <module>
+    import comfy.sd
+  File "/content/nodecage/.comfy/ComfyUI/comfy/sd.py", line 6, in <module>
+    from comfy import model_management
+  File "/content/nodecage/.comfy/ComfyUI/comfy/model_management.py", line 341, in <module>
+    total_vram = get_total_memory(get_torch_device()) / (1024 * 1024)
+                                  ~~~~~~~~~~~~~~~~^^
+  File "/content/nodecage/.comfy/ComfyUI/comfy/model_management.py", line 194, in get_torch_device
+    return torch.device(torch.cuda.current_device())
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py", line 1267, in current_device
+    _lazy_init()
+    ~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py", line 591, in _lazy_init
+    torch._C._cuda_init()
+    ~~~~~~~~~~~~~~~~~~~^^
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS
+--- nodecage: start #83 at 2026-12-07 12:14:00
+
+  sandbox: landlock abi 0, namespace True, applied ['namespace-user']
+--- overhead failed:
+: isolated timed out after 450.0 s
+b'ERROR:nodecage.comfy:nodecage: pack ComfyUI-KJNodes did not start: ComfyUI-KJNodes not ready after 300 s (state running)\n           ~~~~~~^^^^^^\n  File "/content/nodecage/adapters/comfyui/nodecage_comfy/worker.py", line 76, in __init__\n    self.loop = boot(\n                ~~~~^\n        args["comfy_dir"], args["output_dir"], args["input_dir"], args["temp_dir"], list(args.get("comfy_args", []))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File "/content/nodecage/adapters/comfyui/nodecage_comfy/worker.py", line 46, in boot\n    import nodes\n  File "/content/nodecage/.comfy/ComfyUI/nodes.py", line 23, in <module>\n    import comfy.diffusers_load\n  File "/content/nodecage/.comfy/ComfyUI/comfy/diffusers_load.py", line 3, in <module>\n    import comfy.sd\n  File "/content/nodecage/.comfy/ComfyUI/comfy/sd.py", line 6, in <module>\n    from comfy import model_management\n  File "/content/nodecage/.comfy/ComfyUI/comfy/model_management.py", line 341, in <module>\n    total_vram = get_total_memory(get_torch_device()) / (1024 * 1024)\n                                  ~~~~~~~~~~~~~~~~^^\n  File "/content/nodecage/.comfy/ComfyUI/comfy/model_management.py", line 194, in get_torch_device\n    return torch.device(torch.cuda.current_device())\n                        ~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py", line 1267, in current_device\n    _lazy_init()\n    ~~~~~~~~~~^^\n  File "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py", line 591, in _lazy_init\n    torch._C._cuda_init()\n    ~~~~~~~~~~~~~~~~~~~^^\nRuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS\n--- nodecage: start #28 at 2026-12-07 12:19:30\n'
+
+gate: FAIL
+saved results/2026-12-07-faz2-kapi2-gate2.json
